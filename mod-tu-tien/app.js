@@ -1330,7 +1330,406 @@ function renderWikiSection() {
     .join('');
 }
 
+/* =========================================================================
+   0. INTERACTIVE LIVE AI GAMEPLAY SIMULATOR (#ai-choi-mau)
+   ========================================================================= */
+const AI_HOTBAR_ITEMS = [
+  { slot: 1, icon: 'assets/icons/item_xiaoxiang_cultivation_cultivation_compendium.png', label: 'Sách Bí Kíp' },
+  { slot: 2, icon: 'assets/icons/item_xiaoxiang_cultivation_cushion.png', label: 'Bồ Đoàn' },
+  { slot: 3, icon: 'assets/icons/item_xiaoxiang_cultivation_low_spirit_stone.png', label: 'Linh Thạch' },
+  { slot: 4, icon: 'assets/icons/item_xiaoxiang_cultivation_technique_book_harmony_basic.png', label: 'Công Pháp' },
+  { slot: 5, icon: 'assets/icons/item_xiaoxiang_cultivation_spell_book_sword_aura.png', label: 'Sách Phép' },
+  { slot: 6, icon: 'assets/icons/item_xiaoxiang_cultivation_alchemy_core.png', label: 'Lõi Đan Lô' },
+  { slot: 7, icon: 'assets/icons/item_xiaoxiang_cultivation_qi_gathering_pill.png', label: 'Tụ Khí Đan' },
+  { slot: 8, icon: 'assets/icons/mod_05_chi_yan_sword_high.png', label: 'Phi Kiếm' },
+  { slot: 9, icon: 'assets/icons/item_xiaoxiang_cultivation_sect_token.png', label: 'Lệnh Tông Môn' },
+];
+
+const AI_DECK_KEYS = [
+  { id: 'G', label: 'G (Bảng Tu)' },
+  { id: 'E', label: 'E (Túi/Ghép)' },
+  { id: 'K', label: 'K (Đột Phá)' },
+  { id: 'V', label: 'Giữ V (Chọn Chiêu)' },
+  { id: 'R', label: 'R (Bắn Phép)' },
+  { id: 'Y', label: 'Y (Phi Kiếm)' },
+  { id: 'M', label: 'M (Bản Đồ)' },
+  { id: 'SPACE', label: 'Space (Bay)' },
+  { id: 'LMB', label: '🖱️ Chuột Trái' },
+  { id: 'RMB', label: '🖱️ Chuột Phải' },
+];
+
+const AI_SIM_STEPS = [
+  {
+    num: 1,
+    short: 'Bấm [G] Xem Mình Có Linh Căn Gì',
+    sub: 'Mới vào game chưa cần đánh ai: bấm phím G mở Bảng Tu Luyện xem Linh Căn của bạn thuộc hệ nào (Kim/Mộc/Thủy/Hỏa/Thổ).',
+    keyCallout: '👆 TAY BẠN BẤM: Phím [G] — Mở Bảng Tu Luyện Cá Nhân',
+    keys: ['G'],
+    slot: 1,
+    realm: 'Phàm Nhân',
+    hp: '❤️❤️❤️❤️❤️ Máu: 20 / 20',
+    qiStart: 0,
+    qiEnd: 12,
+    coords: 'X: -71, Y: 79, Z: 216 (Spawn)',
+    icon: 'assets/icons/item_xiaoxiang_cultivation_cultivation_compendium.png',
+    renderHtml: () => `
+      <div class="ai-scene-box">
+        <div class="ai-actor-card">
+          <img src="assets/mobs/21-wandering-cultivator.jpg" alt="AI Hàn Lập" />
+          <div class="ai-actor-lbl">🤖 AI Hàn Lập vừa vào map</div>
+        </div>
+        <div style="background:rgba(10,16,32,0.95);border:1.5px solid var(--gold);border-radius:14px;padding:14px 18px;max-width:340px;">
+          <div style="font-weight:900;color:var(--gold-bright);font-size:0.9rem;margin-bottom:6px;">📋 BẢNG TU LUYỆN [PHÍM G] BẬT LÊN:</div>
+          <div style="font-size:0.82rem;color:#e2e8f0;display:grid;gap:5px;">
+            <div>🌱 <strong>Linh Căn:</strong> <span style="color:var(--jade);">Thiên Linh Căn (Hỏa / Mộc)</span> ← <em>Nhớ hệ này để học sách cùng hệ!</em></div>
+            <div>👑 <strong>Cảnh Giới:</strong> <span style="color:var(--gold-bright);">Phàm Nhân (0% Linh Lực)</span></div>
+            <div>📘 <strong>Ô Công Pháp:</strong> <span style="color:var(--cyan);">[Trống — chờ lắp sách ở Bước 5]</span></div>
+          </div>
+        </div>
+      </div>`,
+  },
+  {
+    num: 2,
+    short: 'Ghép "Bồ Đoàn" Đặt Xuống Ngồi Hút Linh Khí',
+    sub: 'Chặt 1 khúc gỗ + cắt 3 Lông Cừu ghép chiếc BỒ ĐOÀN (3 Len hàng trên + 3 Ván Gỗ hàng giữa). Đặt xuống đất bấm CHUỘT PHẢI ngồi lên để Linh Lực tự chạy lên!',
+    keyCallout: '👆 TAY BẠN BẤM: [E] Ghép Bồ Đoàn ➔ Đặt xuống đất bấm [🖱️ Chuột Phải] Ngồi Thiền!',
+    keys: ['E', 'RMB'],
+    slot: 2,
+    realm: 'Phàm Nhân ➔ Tích Khí',
+    hp: '❤️❤️❤️❤️❤️ Máu: 20 / 20',
+    qiStart: 15,
+    qiEnd: 75,
+    coords: 'X: -71, Y: 79, Z: 216',
+    icon: 'assets/icons/item_xiaoxiang_cultivation_cushion.png',
+    renderHtml: () => `
+      <div class="ai-scene-box">
+        <div class="ai-mini-3x3">
+          <div class="ai-mini-slot pop">🐑<br/>Len</div>
+          <div class="ai-mini-slot pop">🐑<br/>Len</div>
+          <div class="ai-mini-slot pop">🐑<br/>Len</div>
+          <div class="ai-mini-slot pop">🪵<br/>Ván Gỗ</div>
+          <div class="ai-mini-slot pop">🪵<br/>Ván Gỗ</div>
+          <div class="ai-mini-slot pop">🪵<br/>Ván Gỗ</div>
+          <div class="ai-mini-slot"></div>
+          <div class="ai-mini-slot"></div>
+          <div class="ai-mini-slot"></div>
+        </div>
+        <div class="ai-beam-arrow">➔</div>
+        <div style="text-align:center;background:rgba(56,239,186,0.12);border:1.5px solid var(--jade);border-radius:14px;padding:12px 16px;">
+          <img src="assets/icons/item_xiaoxiang_cultivation_cushion.png" style="width:52px;height:52px;image-rendering:pixelated;" alt="Bồ Đoàn" />
+          <div style="font-weight:900;color:var(--jade);font-size:0.85rem;margin-top:4px;">Bồ Đoàn Tọa Thiền</div>
+          <div style="font-size:0.75rem;color:#cbd5e1;">Chuột Phải ngồi lên:<br/>✨ Linh Khí bay vào vèo vèo!</div>
+        </div>
+      </div>`,
+  },
+  {
+    num: 3,
+    short: 'Đào Quặng Linh Thạch Dưới Hang (Tầng Y < 48)',
+    sub: 'Cầm Cúp Sắt đào xuống lòng đất (Y < 48) đập các khối đá phát sáng xanh để lấy LINH THẠCH HẠ PHẨM — vừa là tiền, vừa cầm hút Linh Khí lên đầy 100% cực lẹ!',
+    keyCallout: '👆 TAY BẠN BẤM: Giữ [🖱️ Chuột Trái] đào Quặng ➔ Nhặt Linh Thạch!',
+    keys: ['LMB'],
+    slot: 3,
+    realm: 'Chuẩn Bị Đột Phá',
+    hp: '❤️❤️❤️❤️❤️ Máu: 20 / 20',
+    qiStart: 75,
+    qiEnd: 100,
+    coords: 'X: -68, Y: 34, Z: 210 (Hang Mỏ)',
+    icon: 'assets/icons/item_xiaoxiang_cultivation_low_spirit_stone.png',
+    renderHtml: () => `
+      <div class="ai-scene-box">
+        <div style="text-align:center;background:rgba(15,23,42,0.92);border:1.5px solid var(--cyan);border-radius:14px;padding:14px 18px;">
+          <div style="font-size:2rem;">⛏️ ➔ 💎</div>
+          <div style="font-weight:900;color:var(--cyan);font-size:0.88rem;margin-top:4px;">Đào Quặng Dưới Y &lt; 48</div>
+          <div style="font-size:0.75rem;color:#cbd5e1;">Dùng Cúp Sắt trở lên</div>
+        </div>
+        <div class="ai-beam-arrow">➔</div>
+        <div style="text-align:center;background:rgba(245,196,81,0.13);border:1.5px solid var(--gold);border-radius:14px;padding:14px 20px;">
+          <img src="assets/icons/item_xiaoxiang_cultivation_low_spirit_stone.png" style="width:52px;height:52px;image-rendering:pixelated;" alt="Linh Thạch" />
+          <div style="font-weight:900;color:var(--gold-bright);font-size:0.88rem;margin-top:4px;">Linh Thạch Hạ Phẩm ×16</div>
+          <div style="font-size:0.75rem;color:#e2e8f0;">Thanh Linh Lực chạm mốc <strong>100% MAX!</strong></div>
+        </div>
+      </div>`,
+  },
+  {
+    num: 4,
+    short: 'Đầy 100% Linh Lực ➔ Bấm [K] Độ Kiếp Lên Cảnh Giới!',
+    sub: 'Khi Thanh Linh Lực báo 100%, chỉ cần bấm phím K! Tiểu cảnh giới lên ngay tức khắc; lên Đại Cảnh Giới (Trúc Cơ / Kim Đan) sẽ có Sét Thiên Kiếp đánh xuống — ăn no & mặc giáp đỡ sét là qua!',
+    keyCallout: '👆 TAY BẠN BẤM: Phím [K] — Đột Phá Cảnh Giới & Vượt Sét Thiên Kiếp!',
+    keys: ['K'],
+    slot: 2,
+    realm: '⚡ Luyện Khí ➔ Trúc Cơ Kỳ',
+    hp: '❤️❤️❤️❤️❤️❤️❤️❤️ Máu: 65 / 65 (Tăng vọt!)',
+    qiStart: 100,
+    qiEnd: 100,
+    coords: 'X: -71, Y: 79, Z: 216',
+    icon: 'assets/icons/item_xiaoxiang_cultivation_ascension_pill.png',
+    renderHtml: () => `
+      <div class="ai-scene-box">
+        <div class="ai-actor-card" style="border-color:var(--gold);">
+          <img src="assets/mobs/21-wandering-cultivator.jpg" alt="AI Độ Kiếp" />
+          <div class="ai-actor-lbl">⚡ Lên Trúc Cơ Kỳ!</div>
+        </div>
+        <div class="ai-lightning-bolt">⚡</div>
+        <div style="background:rgba(167,139,250,0.16);border:1.5px solid #a78bfa;border-radius:14px;padding:14px 18px;max-width:290px;">
+          <div style="font-weight:900;color:#e9d5ff;font-size:0.9rem;">🌩️ ĐỘT PHÁ THÀNH CÔNG!</div>
+          <div style="font-size:0.8rem;color:#f1f5f9;margin-top:5px;">
+            • Máu tối đa, Giáp &amp; Sức mạnh tăng gấp nhiều lần!<br/>
+            • Mở khóa học Pháp Thuật, Đan Lô &amp; Luyện Phi Kiếm!
+          </div>
+        </div>
+      </div>`,
+  },
+  {
+    num: 5,
+    short: 'Chuột Phải Học Sách ➔ Giữ [V] Chọn Chiêu ➔ Bấm [R] Bắn!',
+    sub: 'Nhặt được Sách Công Pháp / Sách Pháp Thuật: cầm trên tay bấm CHUỘT PHẢI để học (Sách Công Pháp nhớ bấm G lắp vào ô). Gặp Yêu Thú: GIỮ phím V chọn phép rồi BẤM phím R bắn chưởng!',
+    keyCallout: '👆 TAY BẠN BẤM: [🖱️ Chuột Phải] Học Sách ➔ Giữ [V] Chọn Phép ➔ Bấm [R] Khai Hỏa!',
+    keys: ['RMB', 'V', 'R'],
+    slot: 5,
+    realm: 'Trúc Cơ Kỳ',
+    hp: '❤️❤️❤️❤️❤️❤️❤️❤️ Máu: 65 / 65',
+    qiStart: 88,
+    qiEnd: 64,
+    coords: 'X: -95, Y: 76, Z: 240',
+    icon: 'assets/icons/item_xiaoxiang_cultivation_spell_book_sword_aura.png',
+    renderHtml: () => `
+      <div class="ai-scene-box">
+        <div style="text-align:center;background:rgba(86,224,255,0.12);border:1.5px solid var(--cyan);border-radius:14px;padding:11px 14px;">
+          <img src="assets/icons/item_xiaoxiang_cultivation_spell_book_sword_aura.png" style="width:46px;height:46px;image-rendering:pixelated;" alt="Sách Phép" />
+          <div style="font-weight:900;color:var(--cyan);font-size:0.8rem;margin-top:4px;">Giữ [V] + Bấm [R]</div>
+          <div style="font-size:0.73rem;color:#e2e8f0;">Phóng Kiếm Khí 3D!</div>
+        </div>
+        <div class="ai-beam-arrow">⚔️💨➔</div>
+        <div class="ai-actor-card" style="border-color:var(--crimson);">
+          <img src="assets/mobs/19-shuangya-xuelang.jpg" alt="Sương Nha Tuyết Lang" />
+          <div class="ai-actor-lbl" style="color:#ff9aa8;">🐺 Hạ Sói Yêu ➔ Rớt Yêu Đan!</div>
+        </div>
+      </div>`,
+  },
+  {
+    num: 6,
+    short: 'Đặt "Lõi Đan Lô" Nấu Thuốc Lên Cấp Siêu Nhanh',
+    sub: 'Ghép LÕI ĐAN LÔ (xem mục Công Thức bên dưới), đặt xuống đất bấm CHUỘT PHẢI: bỏ Linh Thảo hái ngoài rừng + Linh Thạch vào nấu thành TỤ KHÍ ĐAN. Uống 1 viên Linh Lực vọt thẳng lên 100%!',
+    keyCallout: '👆 TAY BẠN BẤM: [🖱️ Chuột Phải] Mở Đan Lô ➔ Nấu Đan ➔ Cầm Đan [🖱️ Chuột Phải] Uống!',
+    keys: ['RMB'],
+    slot: 6,
+    realm: 'Trúc Cơ Đỉnh Phong',
+    hp: '❤️❤️❤️❤️❤️❤️❤️❤️ Máu: 80 / 80',
+    qiStart: 35,
+    qiEnd: 100,
+    coords: 'X: -71, Y: 79, Z: 216 (Động Phủ)',
+    icon: 'assets/icons/item_xiaoxiang_cultivation_alchemy_core.png',
+    renderHtml: () => `
+      <div class="ai-scene-box">
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(15,23,42,0.92);border:1.5px solid var(--border-gold);border-radius:14px;padding:12px 16px;">
+          <img src="assets/icons/item_xiaoxiang_cultivation_herb.png" style="width:38px;height:38px;image-rendering:pixelated;" alt="Linh Thảo" />
+          <span style="font-weight:900;color:var(--gold);">+</span>
+          <img src="assets/icons/item_xiaoxiang_cultivation_low_spirit_stone.png" style="width:38px;height:38px;image-rendering:pixelated;" alt="Linh Thạch" />
+          <span style="font-weight:900;color:var(--cyan);">➔</span>
+          <img src="assets/icons/item_xiaoxiang_cultivation_alchemy_core.png" style="width:46px;height:46px;image-rendering:pixelated;" alt="Đan Lô" />
+        </div>
+        <div class="ai-beam-arrow">🔥➔</div>
+        <div style="text-align:center;background:rgba(56,239,186,0.14);border:1.5px solid var(--jade);border-radius:14px;padding:12px 18px;">
+          <img src="assets/icons/item_xiaoxiang_cultivation_qi_gathering_pill.png" style="width:46px;height:46px;image-rendering:pixelated;" alt="Tụ Khí Đan" />
+          <div style="font-weight:900;color:var(--jade);font-size:0.84rem;margin-top:4px;">Tụ Khí Đan Thượng Phẩm</div>
+          <div style="font-size:0.74rem;color:#e2e8f0;">Uống 1 viên = Đầy 100% Linh Lực!</div>
+        </div>
+      </div>`,
+  },
+  {
+    num: 7,
+    short: 'Rèn Phi Kiếm & Đạp Kiếm Bay Lên Trời [Space] / [Y]',
+    sub: 'Đặt LÕI LUYỆN KHÍ rèn Xích Viêm Phi Kiếm (hoặc học Sách Ngự Kiếm): cầm kiếm nhảy lên không trung bấm SPACE để đạp kiếm bay vèo qua núi, hoặc bấm Y điều khiển Phi Kiếm tự bay đi trảm quái!',
+    keyCallout: '👆 TAY BẠN BẤM: Nhảy lên + Giữ [Space] Đạp Phi Kiếm Bay (hoặc [Y] Phóng Bản Mệnh Kiếm)!',
+    keys: ['SPACE', 'Y'],
+    slot: 8,
+    realm: 'Kim Đan Kỳ',
+    hp: '❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️ Máu: 180 / 180',
+    qiStart: 95,
+    qiEnd: 82,
+    coords: 'X: -120, Y: 145, Z: 216 (Trên Mây)',
+    icon: 'assets/icons/mod_05_chi_yan_sword_high.png',
+    renderHtml: () => `
+      <div class="ai-scene-box">
+        <div style="text-align:center;background:rgba(245,196,81,0.14);border:1.5px solid var(--gold);border-radius:14px;padding:12px 16px;">
+          <img src="assets/icons/item_xiaoxiang_cultivation_refining_core.png" style="width:42px;height:42px;image-rendering:pixelated;" alt="Lò Luyện Khí" />
+          <img src="assets/icons/mod_05_chi_yan_sword_high.png" style="width:46px;height:46px;image-rendering:pixelated;margin-left:6px;" alt="Phi Kiếm" />
+          <div style="font-weight:900;color:var(--gold-bright);font-size:0.84rem;margin-top:4px;">Xích Viêm Phi Kiếm</div>
+        </div>
+        <div class="ai-beam-arrow">🚀➔</div>
+        <div class="ai-actor-card" style="width:220px;border-color:var(--gold);">
+          <img src="assets/images/sword-soaring-combat.jpg" alt="Ngự Kiếm Phi Hành" />
+          <div class="ai-actor-lbl">☁️ Nhảy + [Space] Bay Khắp Map!</div>
+        </div>
+      </div>`,
+  },
+  {
+    num: 8,
+    short: 'Bật Bản Đồ [M] Tới Tông Môn Ngay Sát Spawn (X:-216, Z:216)',
+    sub: 'Bấm phím M mở Bản Đồ Thế Giới: đi thẳng về hướng Tây 145 block tới tọa độ X: -216, Y: 79, Z: 216 là có ngay TÔNG MÔN CỔ TRUYỀN để bái sư đổi Bí Tịch, hoặc đặt Bia Tông Môn lập bang cùng bạn bè!',
+    keyCallout: '👆 TAY BẠN BẤM: Phím [M] Mở Bản Đồ ➔ Bay tới Tông Môn X: -216, Y: 79, Z: 216!',
+    keys: ['M'],
+    slot: 9,
+    realm: 'Kim Đan Chân Nhân',
+    hp: '❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️ Máu: 180 / 180',
+    qiStart: 100,
+    qiEnd: 100,
+    coords: 'X: -216, Y: 79, Z: 216 (Sơn Môn)',
+    icon: 'assets/icons/item_xiaoxiang_cultivation_sect_token.png',
+    renderHtml: () => `
+      <div class="ai-scene-box">
+        <div class="ai-actor-card" style="width:225px;border-color:#a78bfa;">
+          <img src="assets/images/ancient-sect-city.jpg" alt="Tông Môn Cổ Truyền" />
+          <div class="ai-actor-lbl">🏯 Tông Môn X:-216, Y:79, Z:216</div>
+        </div>
+        <div style="background:rgba(15,23,42,0.95);border:1.5px solid var(--jade);border-radius:14px;padding:13px 16px;max-width:300px;">
+          <div style="font-weight:900;color:var(--jade);font-size:0.86rem;">🧭 CHỈ CÁCH SPAWN 145 BLOCK!</div>
+          <div style="font-size:0.79rem;color:#e2e8f0;margin-top:5px;">
+            • Xin gia nhập nhận Lệnh Bài, Bí Tịch &amp; Đan Dược.<br/>
+            • Hoặc gõ <code>/aichoi</code> ngay trong game để Bot AI Hàn Lập dẫn đường &amp; làm mẫu trực tiếp!
+          </div>
+        </div>
+      </div>`,
+  },
+];
+
+let aiSimIdx = 0;
+let aiSimPlaying = true;
+let aiSimSpeed = 1;
+let aiSimElapsed = 0;
+const AI_STEP_DURATION_MS = 6500;
+
+function initAiSimulator() {
+  const hb = document.getElementById('ai-hotbar');
+  if (hb) {
+    hb.innerHTML = AI_HOTBAR_ITEMS.map(
+      (it) => `
+      <div class="ai-hb-slot" data-aislot="${it.slot}" title="${esc(it.label)}">
+        <span class="ai-hb-num">${it.slot}</span>
+        <img src="${esc(it.icon)}" style="width:30px;height:30px;image-rendering:pixelated;" alt="${esc(it.label)}" />
+      </div>`
+    ).join('');
+  }
+
+  const kd = document.getElementById('ai-live-keys');
+  if (kd) {
+    kd.innerHTML = AI_DECK_KEYS.map(
+      (k) => `<div class="ai-kbtn" data-aik="${esc(k.id)}">${esc(k.label)}</div>`
+    ).join('');
+  }
+
+  const list = document.getElementById('ai-step-list');
+  if (list) {
+    list.innerHTML = AI_SIM_STEPS.map(
+      (s, i) => `
+      <button class="ai-step-row ${i === 0 ? 'active' : ''}" data-aistep="${i}" onclick="jumpAiSim(${i})">
+        <img src="${esc(s.icon)}" style="width:28px;height:28px;image-rendering:pixelated;flex-shrink:0;" alt="" />
+        <div style="flex:1;">
+          <div style="font-size:0.7rem;font-weight:900;color:var(--gold);">BƯỚC ${s.num}/8</div>
+          <div style="font-size:0.84rem;font-weight:800;color:#fff;">${esc(s.short)}</div>
+        </div>
+      </button>`
+    ).join('');
+  }
+
+  renderAiSimStep(0);
+  setInterval(() => {
+    if (!aiSimPlaying) return;
+    aiSimElapsed += 100 * aiSimSpeed;
+    const pct = Math.min(100, (aiSimElapsed / AI_STEP_DURATION_MS) * 100);
+    const progEl = document.getElementById('ai-step-prog-bar');
+    if (progEl) progEl.style.width = `${pct}%`;
+
+    const cur = AI_SIM_STEPS[aiSimIdx];
+    if (cur) {
+      const curQi = Math.round(cur.qiStart + ((cur.qiEnd - cur.qiStart) * pct) / 100);
+      const qFill = document.getElementById('ai-hud-qi-fill');
+      const qTxt = document.getElementById('ai-hud-qi-txt');
+      if (qFill) qFill.style.width = `${curQi}%`;
+      if (qTxt) qTxt.textContent = `${curQi}%`;
+    }
+
+    if (aiSimElapsed >= AI_STEP_DURATION_MS) {
+      aiSimElapsed = 0;
+      aiSimIdx = (aiSimIdx + 1) % AI_SIM_STEPS.length;
+      renderAiSimStep(aiSimIdx);
+    }
+  }, 100);
+}
+
+function renderAiSimStep(idx) {
+  aiSimIdx = idx;
+  aiSimElapsed = 0;
+  const s = AI_SIM_STEPS[idx];
+  if (!s) return;
+
+  const stage = document.getElementById('ai-visual-stage');
+  if (stage) {
+    stage.innerHTML = `
+      <span class="ai-stage-badge">🎬 MÀN ${s.num}/8 • AI ĐANG THAO TÁC MẪU</span>
+      <span class="ai-stage-coords">📍 ${esc(s.coords)}</span>
+      ${s.renderHtml()}
+    `;
+  }
+
+  const rEl = document.getElementById('ai-hud-realm');
+  const hpEl = document.getElementById('ai-hud-hp');
+  const qFill = document.getElementById('ai-hud-qi-fill');
+  const qTxt = document.getElementById('ai-hud-qi-txt');
+  const kCall = document.getElementById('ai-key-callout');
+  const subEl = document.getElementById('ai-sub-text');
+  if (rEl) rEl.textContent = s.realm;
+  if (hpEl) hpEl.textContent = s.hp;
+  if (qFill) qFill.style.width = `${s.qiStart}%`;
+  if (qTxt) qTxt.textContent = `${s.qiStart}%`;
+  if (kCall) kCall.textContent = s.keyCallout;
+  if (subEl) subEl.textContent = s.sub;
+
+  document.querySelectorAll('[data-aislot]').forEach((el) => {
+    el.classList.toggle('active', Number(el.dataset.aislot) === s.slot);
+  });
+  document.querySelectorAll('[data-aik]').forEach((el) => {
+    el.classList.toggle('pressing', s.keys.includes(el.dataset.aik));
+  });
+  document.querySelectorAll('[data-aistep]').forEach((el) => {
+    el.classList.toggle('active', Number(el.dataset.aistep) === idx);
+  });
+}
+
+function jumpAiSim(idx) {
+  renderAiSimStep(idx);
+}
+
+function stepAiSim(dir) {
+  const next = (aiSimIdx + dir + AI_SIM_STEPS.length) % AI_SIM_STEPS.length;
+  renderAiSimStep(next);
+}
+
+function restartAiSim() {
+  aiSimPlaying = true;
+  updateAiPlayBtn();
+  renderAiSimStep(0);
+}
+
+function toggleAiSimPlay() {
+  aiSimPlaying = !aiSimPlaying;
+  updateAiPlayBtn();
+}
+
+function updateAiPlayBtn() {
+  const btn = document.getElementById('ai-btn-play');
+  if (btn) btn.textContent = aiSimPlaying ? '⏸ Đang Tự Chơi' : '▶ Tiếp Tục Xem AI Chơi';
+}
+
+function setAiSimSpeed(spd) {
+  aiSimSpeed = spd;
+  document.querySelectorAll('[data-aispd]').forEach((b) => {
+    b.classList.toggle('active', Number(b.dataset.aispd) === spd);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  initAiSimulator();
   initHeroAndWalkthrough();
   initGuidebook();
   initKeybinds();

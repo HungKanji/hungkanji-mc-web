@@ -28,7 +28,8 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#huong-dan" class="nav-link">📖 Hướng Dẫn Chơi</a>
+        <a href="#ai-choi-mau" class="nav-link" style="color:var(--gold-bright);background:rgba(245,196,81,0.14);border:1px solid rgba(245,196,81,0.4);">🤖 Xem AI Chơi Mẫu</a>
+        <a href="#huong-dan" class="nav-link">📖 Hướng Dẫn</a>
         <a href="#phim-tat" class="nav-link">⌨️ Phím Tắt</a>
         <a href="#quai-boss" class="nav-link">👹 Quái &amp; Boss</a>
         <a href="#tong-mon" class="nav-link">🏯 Tông Môn</a>
@@ -67,9 +68,9 @@
         </p>
 
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
-          <a href="#huong-dan" class="btn btn-gold">🚀 Xem Lộ Trình Tân Thủ</a>
+          <a href="#ai-choi-mau" class="btn btn-gold">🤖 Cho AI Chơi Mẫu Để Xem (Hiểu Ngay Trong 1 Phút)</a>
           <a href="#cong-thuc" class="btn btn-cyan">⚗️ Tra Cứu 227 Công Thức Đan / Khí</a>
-          <a href="#phim-tat" class="btn btn-outline">⌨️ Sơ Đồ Phím Tắt 60% / Full</a>
+          <a href="#quai-boss" class="btn btn-outline">👹 Xem 27 Mô Hình Quái &amp; Boss 3D</a>
         </div>
 
         <div class="stat-row">
@@ -154,6 +155,93 @@
             </div>
             <span class="pill pill-cyan">Tải Ngay</span>
           </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 0. TRÌNH GIẢ LẬP XEM AI TỰ CHƠI MẪU TỪ CON SỐ 0 (KHÔNG CẦN ĐỌC DÀI) -->
+  <section id="ai-choi-mau" class="section" style="padding-top:46px;padding-bottom:46px;background:linear-gradient(180deg, rgba(245,196,81,0.06), rgba(8,13,26,0.96));">
+    <div class="container">
+      <div class="sec-head" style="margin-bottom:20px;">
+        <span class="pill pill-gold">🤖 KHÔNG CẦN ĐỌC DÀI • NHÌN AI CHƠI MẪU LÀ BIẾT LÀM NGAY</span>
+        <h2 class="sec-title">Xem AI Tự Chơi Mẫu Từ Tay Trắng ➔ Ngự Kiếm Độ Kiếp</h2>
+        <p class="sec-sub">
+          Ngại đọc chữ? Cứ nhìn màn hình giả lập bên dưới: <strong>AI Hàn Lập</strong> tự thao tác từng bước từ lúc mới vào map, ghép đồ gì trước, bấm nút nào trên bàn phím/chuột đều <strong>sáng đèn trực tiếp</strong> để bạn bắt chước y hệt! <em>(Vào trong Server gõ <code>/aichoi</code> còn gọi được Bot AI ra làm mẫu thật ngay trước mặt bạn!)</em>
+        </p>
+      </div>
+
+      <div class="ai-sim-layout">
+        <!-- LEFT: SIMULATED MINECRAFT GAME VIEWPORT + AUTO-LIGHTING KEYBOARD -->
+        <div class="ai-sim-shell">
+          <!-- TOP IN-GAME HUD -->
+          <div class="ai-hud-top">
+            <div class="ai-hud-player">
+              <span class="ai-bot-dot"></span>
+              <div>
+                <div style="font-weight:900;font-size:0.9rem;color:#fff;">🤖 AI Hàn Lập <span id="ai-hud-realm" class="pill pill-gold" style="margin-left:6px;padding:2px 9px;font-size:0.72rem;">Phàm Nhân</span></div>
+                <div id="ai-hud-hp" style="font-size:0.74rem;color:#ff8fa3;font-weight:800;">❤️❤️❤️❤️❤️ Máu: 20 / 20</div>
+              </div>
+            </div>
+            <div class="ai-qi-wrap">
+              <div style="display:flex;justify-content:space-between;font-size:0.73rem;font-weight:800;margin-bottom:4px;">
+                <span style="color:var(--cyan);">💧 Thanh Linh Lực (Tu Vi)</span>
+                <span id="ai-hud-qi-txt" style="color:var(--gold-bright);font-family:var(--font-mono);">0%</span>
+              </div>
+              <div class="ai-qi-track">
+                <div id="ai-hud-qi-fill" class="ai-qi-fill" style="width:0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CENTER VISUAL STAGE -->
+          <div id="ai-visual-stage" class="ai-visual-stage"></div>
+
+          <!-- BIG PLAIN-VIETNAMESE "WHAT YOU DO NOW" CALLOUT -->
+          <div class="ai-action-banner">
+            <div id="ai-key-callout" class="ai-key-callout">👆 AI ĐANG BẤM: [G]</div>
+            <div id="ai-sub-text" class="ai-sub-text">Đang tải màn chơi mẫu...</div>
+          </div>
+
+          <!-- 9-SLOT MINECRAFT HOTBAR -->
+          <div id="ai-hotbar" class="ai-hotbar"></div>
+
+          <!-- SYNCHRONIZED AUTO-PRESSING KEYBOARD & MOUSE DECK -->
+          <div id="ai-live-keys" class="ai-live-keys"></div>
+
+          <!-- PLAYBACK TRANSPORT BAR -->
+          <div class="ai-transport">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button id="ai-btn-play" class="btn btn-gold" style="padding:8px 16px;font-size:0.84rem;" onclick="toggleAiSimPlay()">⏸ Đang Tự Chơi</button>
+              <button class="btn btn-outline" style="padding:8px 12px;font-size:0.82rem;" onclick="stepAiSim(-1)">⏮ Bước Trước</button>
+              <button class="btn btn-outline" style="padding:8px 12px;font-size:0.82rem;" onclick="stepAiSim(1)">⏭ Bước Tiếp</button>
+              <button class="btn btn-outline" style="padding:8px 12px;font-size:0.82rem;" onclick="restartAiSim()">🔄 Xem Lại Từ Đầu</button>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">Tốc độ:</span>
+              <button class="tab-btn" data-aispd="0.75" style="padding:4px 9px;font-size:0.75rem;" onclick="setAiSimSpeed(0.75)">Chậm</button>
+              <button class="tab-btn active" data-aispd="1" style="padding:4px 9px;font-size:0.75rem;" onclick="setAiSimSpeed(1)">1x</button>
+              <button class="tab-btn" data-aispd="1.5" style="padding:4px 9px;font-size:0.75rem;" onclick="setAiSimSpeed(1.5)">Nhanh</button>
+            </div>
+          </div>
+          <div class="ai-step-progress"><div id="ai-step-prog-bar" class="ai-step-prog-fill"></div></div>
+        </div>
+
+        <!-- RIGHT: 8-STEP CLICKABLE PLAYLIST & IN-GAME /AICHOI BOX -->
+        <div class="ai-playlist-panel">
+          <div style="font-weight:900;font-size:0.96rem;color:var(--gold-bright);margin-bottom:8px;">
+            🎬 8 Việc Làm Theo Thứ Tự (Bấm Chọn Bước Bất Kỳ)
+          </div>
+          <div id="ai-step-list" class="ai-step-list"></div>
+
+          <div class="ai-ingame-tip">
+            <div style="font-weight:900;color:var(--jade);font-size:0.86rem;margin-bottom:4px;">
+              🤖 Gọi AI Ra Chơi Thật Trước Mặt Trong Server (25566):
+            </div>
+            <div style="font-size:0.8rem;color:#dce7f7;line-height:1.48;">
+              Khi đang ở trong game, bạn gõ lệnh <code>/aichoi</code>: Bot <strong>AI Hàn Lập</strong> sẽ xuất hiện ngay trước mặt bạn tự đào Quặng Linh Thạch, đặt Bồ Đoàn ngồi thiền, gọi Sét Độ Kiếp, bắc Đan Lô nấu thuốc, bắn Phi Kiếm hạ quái và dẫn đường tới Tông Môn!
+            </div>
+          </div>
         </div>
       </div>
     </div>
