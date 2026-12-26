@@ -349,6 +349,15 @@
     </div>
   </footer>
 
+  <div id="boss-3d-modal" class="boss-modal-backdrop" onclick="closeBoss3DModal(event)">
+    <div class="boss-modal-dialog" onclick="event.stopPropagation()">
+      <button class="boss-modal-close" onclick="closeBoss3DModal()" title="Đóng (Esc)">✕</button>
+      <button class="boss-modal-nav prev" onclick="stepBoss3DModal(-1)" title="Trước (←)">‹</button>
+      <button class="boss-modal-nav next" onclick="stepBoss3DModal(1)" title="Tiếp (→)">›</button>
+      <div id="boss-modal-body" class="boss-modal-grid"></div>
+    </div>
+  </div>
+
   <div id="toast" class="toast">Đã sao chép!</div>
 
   <script src="wiki-catalog.js"></script>

@@ -829,8 +829,45 @@ function renderKeybindCards() {
     .join('');
 }
 
+const BESTIARY_IMAGES = [
+  'assets/mobs/01-moyuan.jpg',
+  'assets/mobs/02-qinglong.jpg',
+  'assets/mobs/03-taotie.jpg',
+  'assets/mobs/04-baishe.jpg',
+  'assets/mobs/05-shiyuan-guyan.jpg',
+  'assets/mobs/06-tianku.jpg',
+  'assets/mobs/07-meng-po.jpg',
+  'assets/mobs/08-soul-reaper.jpg',
+  'assets/mobs/09-heart-demon.jpg',
+  'assets/mobs/10-golden-core.jpg',
+  'assets/mobs/11-void-shadow.jpg',
+  'assets/mobs/12-xianjin-bingyong.jpg',
+  'assets/mobs/13-qingxiao-yulin.jpg',
+  'assets/mobs/14-xuanting-suanni.jpg',
+  'assets/mobs/15-xuanyuan-longgui.jpg',
+  'assets/mobs/16-jinyu-xuanhuang.jpg',
+  'assets/mobs/17-qingqiu-fox.jpg',
+  'assets/mobs/18-jiaoren.jpg',
+  'assets/mobs/19-shuangya-xuelang.jpg',
+  'assets/mobs/20-maoyao-jiangshi.jpg',
+  'assets/mobs/21-wandering-cultivator.jpg',
+  'assets/mobs/22-sword-ming-xia.jpg',
+  'assets/mobs/23-knife-ming-xia.jpg',
+  'assets/mobs/24-fist-ming-xia.jpg',
+  'assets/mobs/25-clubbed-ming-xia.jpg',
+  'assets/mobs/26-gang-leader.jpg',
+  'assets/mobs/27-tiger-croc.jpg',
+];
+
+let activeBossModalIdx = -1;
+let currentFilteredBestiary = [];
+
 /* BESTIARY & BOSSES */
 function initBestiary() {
+  BESTIARY.forEach((b, i) => {
+    b._idx = i;
+    if (!b.img && BESTIARY_IMAGES[i]) b.img = BESTIARY_IMAGES[i];
+  });
   const cats = [
     { id: 'ALL', label: `Tất Cả (${BESTIARY.length})` },
     { id: 'supreme_boss', label: '🔥 Đại Boss Tiên Giới & Hung Thú (6)' },
@@ -845,12 +882,101 @@ function initBestiary() {
       .join('');
   }
   renderBestiary();
+  document.addEventListener('keydown', (e) => {
+    if (activeBossModalIdx < 0) return;
+    if (e.key === 'Escape') closeBoss3DModal();
+    if (e.key === 'ArrowLeft') stepBoss3DModal(-1);
+    if (e.key === 'ArrowRight') stepBoss3DModal(1);
+  });
 }
 
 function setBossCat(cat) {
   activeBossCat = cat;
   document.querySelectorAll('[data-bcat]').forEach((b) => b.classList.toggle('active', b.dataset.bcat === cat));
   renderBestiary();
+}
+
+function tiltBoss3D(ev, el) {
+  const rect = el.getBoundingClientRect();
+  const px = (ev.clientX - rect.left) / rect.width;
+  const py = (ev.clientY - rect.top) / rect.height;
+  const rx = ((0.5 - py) * 13).toFixed(2);
+  const ry = ((px - 0.5) * 15).toFixed(2);
+  el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+  el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+  const inner = el.querySelector('.boss-3d-inner');
+  if (inner) inner.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.03, 1.03, 1.03)`;
+}
+
+function resetBoss3D(el) {
+  const inner = el.querySelector('.boss-3d-inner');
+  if (inner) inner.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+}
+
+function openBoss3DModal(globalIdx) {
+  activeBossModalIdx = globalIdx;
+  const modal = document.getElementById('boss-3d-modal');
+  const body = document.getElementById('boss-modal-body');
+  const b = BESTIARY[globalIdx];
+  if (!modal || !body || !b) return;
+
+  const pillMap = {
+    supreme_boss: ['pill-crimson', '🔥 Đại Boss Tiên Giới'],
+    tribulation_boss: ['pill-violet', '⚡ Độ Kiếp / Âm Ty'],
+    spirit_beast: ['pill-jade', '🐉 Thần Thú / Yêu Thú'],
+    wuxia_boss: ['pill-cyan', '🗡️ Cao Thủ Võ Lâm'],
+  };
+  const [pCls, pLbl] = pillMap[b.cat] || ['pill-gold', b.mod];
+
+  body.innerHTML = `
+    <div class="boss-modal-stage boss-3d-stage cat-${esc(b.cat)}" style="height:auto;cursor:grab;" onmousemove="tiltBoss3D(event, this)" onmouseleave="resetBoss3D(this)">
+      <span class="boss-3d-tag">🧊 MÔ HÌNH 3D MINECRAFT • #${String(globalIdx + 1).padStart(2, '0')}/27</span>
+      <div class="boss-3d-inner">
+        <img src="${esc(b.img)}" alt="Mô hình 3D ${esc(b.name)}" />
+      </div>
+      <div class="boss-3d-sheen"></div>
+      <span class="boss-mod-chip">📦 Mod: ${esc(b.mod)}</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:11px;padding-right:10px;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="pill ${pCls}">${pLbl}</span>
+        <span class="pill pill-gold" style="font-size:0.74rem;">${esc(b.realm)}</span>
+      </div>
+      <div>
+        <h3 style="font-size:1.45rem;font-weight:900;color:var(--gold-bright);line-height:1.25;">${esc(b.name)}</h3>
+        <div style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-muted);margin-top:3px;">${esc(b.en)}</div>
+      </div>
+      <div class="boss-box">
+        <strong style="color:#a5f3fc;">📍 Khu Vực Xuất Hiện:</strong> ${esc(b.habitat)}
+      </div>
+      <div class="boss-box">
+        <strong style="color:#ff9aa8;">⚡ Tuyệt Kỹ &amp; Cơ Chế:</strong> ${esc(b.skills)}
+      </div>
+      <div class="boss-box">
+        <strong style="color:var(--cyan);">🛡️ Mẹo Khắc Chế / Thu Phục:</strong> ${esc(b.strategy)}
+      </div>
+      <div class="boss-box" style="border-color:rgba(245,196,81,0.38);">
+        <strong style="color:var(--gold-bright);">🎁 Chiến Lợi Phẩm Rơi Ra:</strong> ${esc(b.drops)}
+      </div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">
+        💡 Di chuột lên hình để nghiêng góc nhìn 3D • Dùng phím <code>←</code> / <code>→</code> để chuyển sang Quái/Boss tiếp theo.
+      </div>
+    </div>
+  `;
+  modal.classList.add('open');
+}
+
+function closeBoss3DModal(ev) {
+  if (ev && ev.target && ev.target.id !== 'boss-3d-modal') return;
+  activeBossModalIdx = -1;
+  document.getElementById('boss-3d-modal')?.classList.remove('open');
+}
+
+function stepBoss3DModal(dir) {
+  const pool = currentFilteredBestiary.length ? currentFilteredBestiary : BESTIARY;
+  const pos = pool.findIndex((x) => x._idx === activeBossModalIdx);
+  const nextPos = pos < 0 ? 0 : (pos + dir + pool.length) % pool.length;
+  openBoss3DModal(pool[nextPos]._idx);
 }
 
 function renderBestiary() {
@@ -860,6 +986,7 @@ function renderBestiary() {
     if (!q) return true;
     return normVn(`${b.name} ${b.en} ${b.mod} ${b.realm} ${b.habitat} ${b.skills} ${b.drops}`).includes(q);
   });
+  currentFilteredBestiary = list;
 
   const grid = document.getElementById('bestiary-grid');
   if (!grid) return;
@@ -875,6 +1002,16 @@ function renderBestiary() {
       const [pCls, pLbl] = pillMap[b.cat] || ['pill-gold', b.mod];
       return `
         <div class="boss-card">
+          <div class="boss-3d-stage cat-${esc(b.cat)}" onclick="openBoss3DModal(${b._idx})" onmousemove="tiltBoss3D(event, this)" onmouseleave="resetBoss3D(this)">
+            <span class="boss-3d-tag">🧊 3D MODEL</span>
+            <div class="boss-3d-inner">
+              <img src="${esc(b.img)}" class="boss-3d-img" alt="Mô hình 3D ${esc(b.name)}" decoding="async" />
+            </div>
+            <div class="boss-3d-sheen"></div>
+            <div class="boss-3d-vignette"></div>
+            <span class="boss-mod-chip">${esc(b.mod)}</span>
+            <span class="boss-3d-zoom">🔍 Phóng To 3D</span>
+          </div>
           <div class="boss-top">
             <div>
               <div class="boss-name">${esc(b.name)}</div>

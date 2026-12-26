@@ -668,27 +668,259 @@ a {
   white-space: nowrap;
 }
 
-/* BOSS & MOB CARDS */
+/* BOSS & MOB CARDS WITH 3D MODEL SHOWCASE */
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(345px, 1fr));
+  gap: 18px;
 }
 
 .boss-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 18px;
-  padding: 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: transform 0.18s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .boss-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--gold);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+}
+
+.boss-3d-stage {
+  position: relative;
+  width: 100%;
+  height: 224px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 62%, rgba(86, 224, 255, 0.18), rgba(7, 11, 22, 0.98) 74%);
+  border: 1px solid rgba(245, 196, 81, 0.26);
+  cursor: zoom-in;
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.boss-3d-stage.cat-supreme_boss {
+  background: radial-gradient(circle at 50% 60%, rgba(255, 93, 115, 0.24), rgba(245, 196, 81, 0.1) 42%, rgba(7, 11, 22, 0.98) 76%);
+  border-color: rgba(255, 93, 115, 0.42);
+}
+
+.boss-3d-stage.cat-tribulation_boss {
+  background: radial-gradient(circle at 50% 60%, rgba(167, 139, 250, 0.26), rgba(86, 224, 255, 0.09) 44%, rgba(7, 11, 22, 0.98) 76%);
+  border-color: rgba(167, 139, 250, 0.42);
+}
+
+.boss-3d-stage.cat-spirit_beast {
+  background: radial-gradient(circle at 50% 60%, rgba(56, 239, 186, 0.22), rgba(86, 224, 255, 0.1) 44%, rgba(7, 11, 22, 0.98) 76%);
+  border-color: rgba(56, 239, 186, 0.36);
+}
+
+.boss-3d-stage.cat-wuxia_boss {
+  background: radial-gradient(circle at 50% 60%, rgba(86, 224, 255, 0.22), rgba(245, 196, 81, 0.1) 44%, rgba(7, 11, 22, 0.98) 76%);
+  border-color: rgba(86, 224, 255, 0.36);
+}
+
+.boss-3d-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.16s ease-out;
+  will-change: transform;
+}
+
+.boss-3d-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  filter: contrast(1.04) saturate(1.06);
+  transition: transform 0.32s ease;
+}
+
+.boss-3d-stage:hover .boss-3d-img {
+  transform: scale(1.05);
+}
+
+.boss-3d-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 40%), rgba(255, 255, 255, 0.18), transparent 52%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.boss-3d-stage:hover .boss-3d-sheen {
+  opacity: 1;
+}
+
+.boss-3d-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 10, 20, 0.18) 0%, transparent 32%, transparent 66%, rgba(6, 10, 20, 0.86) 100%);
+}
+
+.boss-3d-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: rgba(7, 11, 22, 0.82);
+  border: 1px solid rgba(245, 196, 81, 0.48);
+  color: var(--gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(6px);
+}
+
+.boss-3d-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(10, 16, 31, 0.86);
+  border: 1px solid rgba(86, 224, 255, 0.45);
+  color: #dff9ff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  backdrop-filter: blur(6px);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.boss-3d-stage:hover .boss-3d-zoom {
+  background: rgba(245, 196, 81, 0.24);
+  border-color: var(--gold);
+  color: #fff;
+}
+
+.boss-mod-chip {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: rgba(7, 11, 22, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #cbd5e1;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+/* 3D BOSS LIGHTBOX MODAL */
+.boss-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(4, 7, 15, 0.86);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+
+.boss-modal-backdrop.open {
+  display: flex;
+}
+
+.boss-modal-dialog {
+  position: relative;
+  width: min(1060px, 96vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(155deg, rgba(13, 20, 38, 0.98), rgba(7, 11, 22, 0.99));
+  border: 1px solid var(--gold);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.85);
+}
+
+.boss-modal-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 22px;
+  align-items: center;
+}
+
+.boss-modal-stage {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  background: #070b16;
+  aspect-ratio: 16 / 10;
+  perspective: 1000px;
+}
+
+.boss-modal-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.boss-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 196, 81, 0.45);
+  background: rgba(9, 14, 28, 0.9);
+  color: var(--gold-bright);
+  font-size: 1.1rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.boss-modal-close:hover {
+  background: rgba(255, 93, 115, 0.25);
+  border-color: var(--crimson);
+  color: #fff;
+}
+
+.boss-modal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 40px;
+  height: 54px;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 196, 81, 0.4);
+  background: rgba(9, 14, 28, 0.88);
+  color: var(--gold-bright);
+  font-size: 1.65rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.boss-modal-nav.prev { left: 10px; }
+.boss-modal-nav.next { right: 10px; }
+.boss-modal-nav:hover {
+  background: rgba(245, 196, 81, 0.22);
+  color: #fff;
+}
+
+@media (max-width: 860px) {
+  .boss-modal-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .boss-top {
