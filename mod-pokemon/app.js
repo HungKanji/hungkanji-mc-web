@@ -197,12 +197,17 @@ function copyText(txt, msg) {
   navigator.clipboard.writeText(txt).then(() => showToast(msg || "Đã sao chép!"));
 }
 
+function copyTLauncherOneLiner() {
+  const cmd = `powershell -NoExit -ep Bypass -c "iex([Text.Encoding]::UTF8.GetString((New-Object Net.WebClient).DownloadData('https://hungkanji.github.io/hungkanji-mc-web/mod-pokemon/tl.ps1')))"`;
+  copyText(cmd, "Đã copy lệnh tự cài TLauncher! Hãy bấm Win + R rồi Ctrl + V và Enter!");
+}
+
 function copyPokemonInvite() {
   const text = [
     "⚡ SERVER POKÉMON COBBLEMON 3D 100% MOD - HUNGKAN ⚡",
     "• Phiên bản: Minecraft Fabric 1.21.1 (43 Mod: 1025+ Pokémon 3D, Cưỡi Thú Bay/Bơi, Tiến Hóa Mega/Terastal/Z-Move/Dynamax, 800+ HLV Gym, Raid Boss, 30+ Đền Huyền Thoại, Việt Hóa 100% + X3 FPS Laptop yếu!)",
     "• IP Radmin VPN: 26.232.81.138:25567 (Server treo ngầm 24/7, bấm vào là tự bật!)",
-    "• Tải file cài tự động 1-Click (.mrpack) & xem Mô Hình 3D 360° tại: https://hungkanji.github.io/hungkanji-mc-web/mod-pokemon/"
+    "• Có sẵn Bộ Tự Cài 1-Click cho cả TLAUNCHER (.bat) lẫn Lunar/Modrinth (.mrpack) tại: https://hungkanji.github.io/hungkanji-mc-web/mod-pokemon/"
   ].join("\n");
   copyText(text, "Đã copy bài mời chơi Server Pokémon 3D!");
 }

@@ -28,12 +28,12 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#cai-dat" class="nav-link" style="color:var(--poke-yellow);">📥 Cài 1-Click</a>
+        <a href="#cai-dat" class="nav-link" style="color:var(--poke-yellow);">📥 Tải Modpack</a>
+        <a href="#tlauncher" class="nav-link" style="color:#6ee7b7;background:rgba(46,213,115,0.13);border:1px solid rgba(46,213,115,0.38);">🟢 Cài TLauncher 1-Click</a>
         <a href="#lo-trinh" class="nav-link">🧭 Lộ Trình 3D</a>
         <a href="#phim-tat" class="nav-link">⌨️ Phím Tắt</a>
         <a href="#co-che-mega" class="nav-link">⚡ Mega &amp; Tera 3D</a>
         <a href="#huyen-thoai" class="nav-link">👑 12 Thần Thú 3D</a>
-        <a href="#danh-sach-mod" class="nav-link">📦 43 Mod</a>
       </nav>
 
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -68,9 +68,9 @@
         </p>
 
         <div style="display:flex;flex-wrap:wrap;gap:12px;">
-          <a href="assets/downloads/Sinh-Ton-Mod-Pokemon-1.21.1-HungKan.mrpack" download class="btn btn-yellow">📥 Tải Gói Modpack 1-Click (.mrpack)</a>
+          <a href="assets/downloads/Cai-1Click-TLauncher-Pokemon-1.21.1.zip" download class="btn btn-green">🟢 Tải Tự Cài 1-Click Cho TLauncher (.zip)</a>
+          <a href="assets/downloads/Sinh-Ton-Mod-Pokemon-1.21.1-HungKan.mrpack" download class="btn btn-yellow">📥 Tải Modpack Lunar / Modrinth (.mrpack)</a>
           <button class="btn btn-cyan" onclick="open3DViewer('leg02_mega_rayquaza')">🧊 Xoay Thử Mega Rayquaza 3D 360°</button>
-          <a href="#huyen-thoai" class="btn btn-red">👑 Xem 24 Mô Hình 3D Trong Server</a>
         </div>
 
         <div class="stat-row">
@@ -131,33 +131,131 @@
         </div>
 
         <div class="dl-stack">
+          <a href="assets/downloads/Cai-1Click-TLauncher-Pokemon-1.21.1.zip" download class="btn btn-green dl-btn-full">
+            <span>
+              <strong>1. Bộ Tự Cài 1-Click Cho TLAUNCHER (.zip)</strong><br />
+              <small style="font-weight:700;opacity:0.9;">Giải nén &amp; bấm file .bat ➔ Tự cài Fabric 1.21.1 + 43 Mod + Việt Hóa!</small>
+            </span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;">660 KB</span>
+          </a>
+
           <a href="assets/downloads/Sinh-Ton-Mod-Pokemon-1.21.1-HungKan.mrpack" download class="btn btn-yellow dl-btn-full">
             <span>
-              <strong>1. Tải Modpack Tự Cài 1-Click (.mrpack)</strong><br />
-              <small style="font-weight:600;opacity:0.85;">Khuyên dùng cho Lunar Client, Modrinth, Prism, SKLauncher</small>
+              <strong>2. Gói Modpack Lunar / Modrinth / Prism (.mrpack)</strong><br />
+              <small style="font-weight:600;opacity:0.85;">Import 1 chạm cho Lunar Client, Modrinth App, Prism, SKLauncher</small>
             </span>
             <span style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;">658 KB</span>
           </a>
 
           <a href="assets/downloads/Goi-VietHoa-ToiUu-FPS-Pokemon-1.21.1.zip" download class="btn btn-cyan dl-btn-full">
             <span>
-              <strong>2. Gói Việt Hóa 100% + X3 FPS Laptop Yếu (.zip)</strong><br />
-              <small style="font-weight:600;opacity:0.9;">Kèm file .bat cài tự động + Chống lỗi dấu + Sẵn IP Server</small>
+              <strong>3. Gói Việt Hóa 100% + X3 FPS Laptop Yếu (.zip)</strong><br />
+              <small style="font-weight:600;opacity:0.9;">Dành cho máy đã cài mod lẻ • Chống lỗi dấu + Sẵn IP Server</small>
             </span>
             <span style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;">652 KB</span>
           </a>
-
-          <a href="assets/downloads/VietHoa-ModPokemon-1.21.1-HungKan.zip" download class="btn btn-outline dl-btn-full">
-            <span>
-              <strong>3. Gói Resource Pack Việt Hóa Lẻ (.zip)</strong><br />
-              <small style="font-weight:600;color:var(--text-muted);">Bỏ trực tiếp vào thư mục resourcepacks (18.592 dòng dịch)</small>
-            </span>
-            <span style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;">791 KB</span>
-          </a>
         </div>
 
-        <div style="margin-top:12px;display:flex;gap:8px;">
-          <button class="btn btn-outline" style="width:100%;font-size:0.82rem;padding:9px 12px;" onclick="copyPokemonInvite()">📋 Copy Bài Mời Bạn Bè Vào Server</button>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="#tlauncher" class="btn btn-outline" style="flex:1;font-size:0.8rem;padding:9px 10px;border-color:rgba(46,213,115,0.45);color:#6ee7b7;">🟢 Xem Hướng Dẫn TLauncher</a>
+          <button class="btn btn-outline" style="flex:1;font-size:0.8rem;padding:9px 10px;" onclick="copyPokemonInvite()">📋 Copy Bài Mời Bạn</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEDICATED 1-CLICK TLAUNCHER VISUAL GUIDE SECTION -->
+  <section id="tlauncher" class="section" style="background:linear-gradient(180deg, rgba(46,213,115,0.05) 0%, transparent 100%);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow" style="color:#6ee7b7;">DÀNH RIÊNG CHO TLAUNCHER • KHÔNG CẦN MÒ THƯ MỤC .MINECRAFT</span>
+        <h2 class="section-title">🟢 Hướng Dẫn Cài Đặt 1-Click Trên TLauncher</h2>
+        <p class="section-sub">
+          Vì TLauncher không mở trực tiếp được file <code>.mrpack</code>, Server đã đóng gói sẵn <strong>Bộ Tự Cài 1-Click TLauncher</strong>: tự tạo phiên bản <code>Pokemon-HungKan-1.21.1</code>, tự cất gọn mod cũ (như Mod Tu Tiên 1.20.1) để không đụng mod, tự tải đủ 43 Mod + bật Việt Hóa 100% + nâng RAM chuẩn và thêm sẵn IP Server!
+        </p>
+      </div>
+
+      <div class="tl-grid">
+        <!-- LEFT: 3 SIMPLE STEPS WITH .ZIP/.BAT -->
+        <div class="tl-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <span class="pill pill-green">✅ CÁCH 1 (DỄ NHẤT — KHUYÊN DÙNG CHO MỌI MÁY)</span>
+            <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">Chỉ ~30 giây là xong!</span>
+          </div>
+          <h3 style="font-size:1.2rem;font-weight:900;margin-top:10px;color:#fff;">Tải Bộ Cài 660 KB &amp; Bấm Đúp 1 Lần Duy Nhất</h3>
+
+          <div class="tl-step-list">
+            <div class="tl-step-row">
+              <div class="tl-step-badge">1</div>
+              <div>
+                <div style="font-weight:800;color:#fff;margin-bottom:4px;">Tải &amp; Giải Nén File Tự Cài TLauncher</div>
+                <div style="font-size:0.86rem;color:var(--text-sub);margin-bottom:10px;">
+                  Bấm nút tải bên dưới ➔ Mở thư mục tải về, chuột phải vào file <code>Cai-1Click-TLauncher-Pokemon-1.21.1.zip</code> chọn <strong>Extract All / Giải nén</strong>.
+                </div>
+                <a href="assets/downloads/Cai-1Click-TLauncher-Pokemon-1.21.1.zip" download class="btn btn-green" style="padding:9px 15px;font-size:0.84rem;">
+                  📥 Tải Cai-1Click-TLauncher-Pokemon-1.21.1.zip (660 KB)
+                </a>
+              </div>
+            </div>
+
+            <div class="tl-step-row">
+              <div class="tl-step-badge">2</div>
+              <div>
+                <div style="font-weight:800;color:#fff;margin-bottom:4px;">Bấm Đúp Chạy File <code style="color:var(--poke-yellow);">CAI-1-CLICK-TLAUNCHER.bat</code></div>
+                <div style="font-size:0.86rem;color:var(--text-sub);">
+                  Cửa sổ cài đặt tiếng Việt sẽ tự động tải song song <strong>43/43 Mod</strong> từ CDN tốc độ cao, tự cất mod cũ sang thư mục <code>mods_luu_tru_cu</code>, tự cài <strong>Fabric 1.21.1</strong>, bật sẵn <strong>Gói Việt Hóa 100%</strong> và ghi sẵn IP Server <code>26.232.81.138:25567</code>.
+                  <br /><small style="color:#94a3b8;">*(Nếu Windows hiện bảng xanh bảo vệ SmartScreen, bấm <strong>More info / Thông tin thêm</strong> ➔ <strong>Run anyway / Vẫn chạy</strong>)*.</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="tl-step-row">
+              <div class="tl-step-badge">3</div>
+              <div>
+                <div style="font-weight:800;color:#fff;margin-bottom:4px;">Mở TLauncher ➔ Chọn <code style="color:#6ee7b7;">version Pokemon-HungKan-1.21.1</code> ➔ Vào Trò Chơi!</div>
+                <div style="font-size:0.86rem;color:var(--text-sub);">
+                  Nếu TLauncher đang mở sẵn từ trước thì <strong>tắt đi mở lại</strong> để làm mới danh sách. Chọn phiên bản <strong><code>version Pokemon-HungKan-1.21.1</code></strong> (hoặc <code>Fabric 1.21.1</code>), bấm <strong>Vào Trò Chơi</strong> ➔ Vào mục <strong>Chơi Mạng</strong> là thấy sẵn Server trên đầu!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: VISUAL TLAUNCHER MOCKUP + 1-LINE WIN+R FAST INSTALL + RAM TIP -->
+        <div class="tl-card" style="border-color:rgba(56,189,248,0.35);display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span class="pill pill-cyan">⚡ CÁCH 2 (SIÊU TỐC — KHÔNG CẦN TẢI HAY GIẢI NÉN ZIP)</span>
+            <h3 style="font-size:1.12rem;font-weight:900;margin-top:10px;color:#fff;">Bấm <span class="kbd">Win + R</span> Dán 1 Dòng Lệnh Tự Cài</h3>
+            <p style="font-size:0.85rem;color:var(--text-sub);margin-top:6px;">
+              Bấm nút Copy lệnh bên dưới ➔ Bấm tổ hợp phím <span class="kbd">Windows + R</span> trên bàn phím ➔ Bấm <span class="kbd">Ctrl + V</span> dán vào ô <strong>Run</strong> rồi ấn <span class="kbd">Enter</span>:
+            </p>
+
+            <div class="tl-cmd-box" id="tl-winr-cmd">powershell -NoExit -ep Bypass -c "iex([Text.Encoding]::UTF8.GetString((New-Object Net.WebClient).DownloadData('https://hungkanji.github.io/hungkanji-mc-web/mod-pokemon/tl.ps1')))"</div>
+            <button class="btn btn-cyan" style="width:100%;margin-top:10px;padding:10px 14px;font-size:0.86rem;" onclick="copyTLauncherOneLiner()">
+              ⚡ Copy Lệnh Tự Cài TLauncher 1 Chạm (Dán Vào Win + R)
+            </button>
+
+            <!-- TLAUNCHER UI VISUAL MOCKUP -->
+            <div class="tl-mockup-window">
+              <div class="tl-mockup-titlebar">
+                <span>🟢 MINH HỌA GIAO DIỆN TLAUNCHER SAU KHI CHẠY 1-CLICK</span>
+                <span>TLauncher 2.9+</span>
+              </div>
+              <div class="tl-mockup-banner">
+                <div style="font-size:0.78rem;font-weight:800;color:#6ee7b7;">👇 Chọn đúng ô phiên bản sáng vàng bên dưới rồi bấm VÀO TRÒ CHƠI 👇</div>
+              </div>
+              <div class="tl-mockup-bar">
+                <div class="tl-input-fake">👤 Ten_Cua_Ban</div>
+                <div class="tl-input-fake tl-version-highlight">📦 version Pokemon-HungKan-1.21.1 ▾</div>
+                <div class="tl-enter-btn">▶ VÀO TRÒ CHƠI</div>
+                <div class="tl-gear-btn" title="Cài đặt RAM">⚙️</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,212,59,0.1);border:1px solid rgba(255,212,59,0.35);font-size:0.81rem;color:var(--text-sub);">
+            ⚙️ <strong>Lưu ý RAM cho TLauncher:</strong> Bộ cài 1-Click đã tự động nâng mức RAM TLauncher lên <strong>3840 MB (~3.8 GB)</strong>. Nếu máy bạn cài TLauncher ở ổ khác, hãy bấm biểu tượng <strong>⚙️ Bánh răng</strong> góc dưới phải ➔ <strong>Cài đặt (Settings)</strong> ➔ Kéo thanh <strong>Bộ nhớ (Memory/RAM)</strong> lên mức <strong>3500 MB – 4096 MB</strong> để nạp 1025+ Pokémon 3D mượt mà không văng nhé!
+          </div>
         </div>
       </div>
     </div>
