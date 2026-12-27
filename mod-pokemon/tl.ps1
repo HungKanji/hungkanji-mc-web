@@ -1,6 +1,6 @@
 # =====================================================================
 # BO CAI TU DONG 1-CLICK PIXELMON REFORGED 3D 9.4.5 (1.21.1) TLAUNCHER
-# NeoForge 21.1.248 - Server HungKan (Port 25567) - Viet Hoa + X3 FPS
+# NeoForge 21.1.269 - Server HungKan (Port 25567) - Viet Hoa + X3 FPS
 # =====================================================================
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -11,7 +11,7 @@ Write-Host ""
 Write-Host "=====================================================================" -ForegroundColor Yellow
 Write-Host "  ⚡ CAI DAT 1-CLICK PIXELMON 3D ULTIMATE 9.4.5 (1.21.1) TLAUNCHER ⚡" -ForegroundColor Cyan
 Write-Host "  • Mo hinh Pokemon 3D Da Giac Muot + Mega/Tera/Z/Dynamax + Raid + Gym" -ForegroundColor White
-Write-Host "  • Tu cai NeoForge 21.1.248 + 21 Mod + Viet Hoa + IP 26.232.81.138:25567" -ForegroundColor Green
+Write-Host "  • Tu cai NeoForge 21.1.269 + 21 Mod + Viet Hoa + IP 26.232.81.138:25567" -ForegroundColor Green
 Write-Host "=====================================================================" -ForegroundColor Yellow
 Write-Host ""
 
@@ -94,37 +94,39 @@ if (-not $javaExe) {
 }
 Write-Host "      -> Su dung Java 21: $javaExe" -ForegroundColor Green
 
-# 3. Install NeoForge 21.1.248 Client & Create 'Pixelmon-HungKan-1.21.1' Profile
-Write-Host "[2/6] Dang cai dat NeoForge 21.1.248 (Pixelmon-HungKan-1.21.1)..." -ForegroundColor Cyan
+# 3. Install NeoForge 21.1.269 Client & Create 'Pixelmon-HungKan-1.21.1' Profile
+Write-Host "[2/6] Dang cai dat NeoForge 21.1.269 (Pixelmon-HungKan-1.21.1)..." -ForegroundColor Cyan
 $lpFile = Join-Path $mcDir "launcher_profiles.json"
 if (-not (Test-Path $lpFile)) {
     [System.IO.File]::WriteAllText($lpFile, '{"profiles":{}}', $utf8NoBom)
 }
 
-$nfVerJson = Join-Path $mcDir "versions\neoforge-21.1.248\neoforge-21.1.248.json"
-$nfClientJar = Join-Path $mcDir "libraries\net\neoforged\neoforge\21.1.248\neoforge-21.1.248-client.jar"
+$nfVerJson = Join-Path $mcDir "versions\neoforge-21.1.269\neoforge-21.1.269.json"
+$nfClientJar = Join-Path $mcDir "libraries\net\neoforged\neoforge\21.1.269\neoforge-21.1.269-client.jar"
 if (-not ((Test-Path $nfVerJson) -and (Test-Path $nfClientJar))) {
-    $nfInstaller = Join-Path $env:TEMP "neoforge-21.1.248-installer.jar"
-    Write-Host "      -> Dang tai & chay bo cai NeoForge 21.1.248 chinh thuc..." -ForegroundColor White
+    $nfInstaller = Join-Path $env:TEMP "neoforge-21.1.269-installer.jar"
+    Write-Host "      -> Dang tai & chay bo cai NeoForge 21.1.269 chinh thuc..." -ForegroundColor White
     $wcNf = New-Object System.Net.WebClient
     $wcNf.Headers.Add("User-Agent", "HungKanPixelmonInstaller/2.0")
-    $wcNf.DownloadFile("https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.248/neoforge-21.1.248-installer.jar", $nfInstaller)
+    $wcNf.DownloadFile("https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.269/neoforge-21.1.269-installer.jar", $nfInstaller)
     $pNf = Start-Process -FilePath $javaExe -ArgumentList @("-jar", "`"$nfInstaller`"", "--installClient", "`"$mcDir`"") -NoNewWindow -Wait -PassThru
     if ($pNf.ExitCode -ne 0 -or -not (Test-Path $nfVerJson)) {
-        throw "Khong the cai NeoForge 21.1.248 (ExitCode=$($pNf.ExitCode))"
+        throw "Khong the cai NeoForge 21.1.269 (ExitCode=$($pNf.ExitCode))"
     }
 }
 
 $customVerDir = Join-Path $mcDir "versions\Pixelmon-HungKan-1.21.1"
 New-Item -ItemType Directory -Force -Path $customVerDir | Out-Null
 $nfRawJson = [System.IO.File]::ReadAllText($nfVerJson, [System.Text.Encoding]::UTF8)
-$pxRawJson = $nfRawJson -replace '"id"\s*:\s*"neoforge-21.1.248"', '"id": "Pixelmon-HungKan-1.21.1"'
+$pxRawJson = $nfRawJson -replace '"id"\s*:\s*"neoforge-21.1.269"', '"id": "Pixelmon-HungKan-1.21.1"'
 [System.IO.File]::WriteAllText((Join-Path $customVerDir "Pixelmon-HungKan-1.21.1.json"), $pxRawJson, $utf8NoBom)
 
-# Remove old Fabric profile folder if left over from old pack so user doesn't click wrong loader
-$oldFabProfile = Join-Path $mcDir "versions\Pokemon-HungKan-1.21.1"
-if (Test-Path $oldFabProfile) { Remove-Item -LiteralPath $oldFabProfile -Recurse -Force -ErrorAction SilentlyContinue }
-Write-Host "      -> Da tao phien ban 'Pixelmon-HungKan-1.21.1' (NeoForge 21.1.248)!" -ForegroundColor Green
+# Remove old Fabric or older NeoForge profile folders if left over so user doesn't click wrong loader
+foreach ($oldP in @("Pokemon-HungKan-1.21.1", "neoforge-21.1.248", "fabric-loader-0.20.1-1.21.1")) {
+    $oldDir = Join-Path $mcDir ("versions\" + $oldP)
+    if (Test-Path $oldDir) { Remove-Item -LiteralPath $oldDir -Recurse -Force -ErrorAction SilentlyContinue }
+}
+Write-Host "      -> Da tao phien ban 'Pixelmon-HungKan-1.21.1' (NeoForge 21.1.269)!" -ForegroundColor Green
 
 # 4. Back up any old mods (Fabric Cobblemon / Forge 1.20.1 Tu Tien) cleanly
 $modsList = @'
@@ -276,7 +278,7 @@ Write-Host "  🎉 HOAN TAT 100%! DA CAI XONG PIXELMON 3D ULTIMATE CHO TLAUNCHER
 Write-Host "  👉 Buoc cuoi cung:" -ForegroundColor White
 Write-Host "     1. Mo TLauncher (neu dang mo san thi tat di mo lai)" -ForegroundColor Cyan
 Write-Host "     2. O danh sach phien ban, chon: version Pixelmon-HungKan-1.21.1" -ForegroundColor Cyan
-Write-Host "        (hoac release neoforge-21.1.248) -> Bam VAO TRO CHOI!" -ForegroundColor Cyan
+Write-Host "        (hoac release neoforge-21.1.269) -> Bam VAO TRO CHOI!" -ForegroundColor Cyan
 Write-Host "     3. Vao Choi Mang (Multiplayer) da co san Server 26.232.81.138:25567!" -ForegroundColor Green
 Write-Host "=====================================================================" -ForegroundColor Green
 Write-Host ""
