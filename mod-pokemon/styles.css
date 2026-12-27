@@ -714,3 +714,200 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+/* 3D MODEL SHOWCASE FRAMES & INTERACTIVE TILT */
+.card-3d-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 720 / 500;
+  border-radius: 13px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: radial-gradient(circle at 50% 45%, #192340, #090d1a);
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.card-3d-wrap:hover {
+  border-color: var(--poke-yellow);
+  box-shadow: 0 12px 30px rgba(255, 212, 59, 0.22);
+}
+
+.card-3d-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.28s ease;
+}
+
+.card-3d-wrap:hover img {
+  transform: scale(1.045);
+}
+
+.badge-3d-spin {
+  position: absolute;
+  bottom: 9px;
+  right: 9px;
+  background: rgba(8, 12, 24, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 212, 59, 0.55);
+  color: var(--poke-yellow);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.card-3d-wrap:hover .badge-3d-spin {
+  background: var(--poke-yellow);
+  color: #0b0f19;
+}
+
+.tag-3d-corner {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 7px;
+}
+
+/* 360° REAL-TIME WEBGL 3D VIEWER MODAL */
+.modal-3d-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(4, 7, 16, 0.84);
+  backdrop-filter: blur(12px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-3d-backdrop.open {
+  display: flex;
+}
+
+.modal-3d-box {
+  width: min(860px, 100%);
+  background: rgba(13, 18, 35, 0.96);
+  border: 1.5px solid var(--border-gold);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+}
+
+.modal-3d-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(8, 12, 24, 0.7);
+}
+
+.modal-3d-title {
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--poke-yellow);
+}
+
+.modal-3d-close {
+  background: rgba(255, 71, 87, 0.16);
+  color: #ff7f8a;
+  border: 1px solid rgba(255, 71, 87, 0.45);
+  border-radius: 10px;
+  padding: 6px 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.modal-3d-close:hover {
+  background: #ff4757;
+  color: #fff;
+}
+
+.canvas-3d-stage {
+  position: relative;
+  width: 100%;
+  height: min(500px, 62vh);
+  background: radial-gradient(circle at 50% 48%, #1d2849 0%, #090d1a 76%);
+  cursor: grab;
+  touch-action: none;
+}
+
+.canvas-3d-stage:active {
+  cursor: grabbing;
+}
+
+#webgl-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stage-hint {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-sub);
+  background: rgba(7, 10, 20, 0.75);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 11px;
+  border-radius: 9px;
+  pointer-events: none;
+}
+
+.modal-3d-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(8, 12, 24, 0.85);
+}
+
+.tool-btn-3d {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tool-btn-3d:hover,
+.tool-btn-3d.active {
+  background: rgba(255, 212, 59, 0.2);
+  border-color: var(--poke-yellow);
+  color: var(--poke-yellow);
+}
+
+.tool-btn-shiny.active {
+  background: linear-gradient(135deg, #f59e0b, #ec4899);
+  border-color: #fde047;
+  color: #fff;
+  box-shadow: 0 0 18px rgba(236, 72, 153, 0.45);
+}

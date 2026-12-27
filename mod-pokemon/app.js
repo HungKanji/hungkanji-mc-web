@@ -75,73 +75,85 @@ const KEYBINDS = [
 
 const LEGENDARIES = [
   {
+    modelId: "leg01_arceus",
     name: "Arceus (Đấng Sáng Thế)",
     region: "Sinnoh / Hisui",
     monument: "Đền Thờ Đỉnh Thương Không (Spear Pillar) & Arc Phone",
     how: "Chế tạo Điện Thoại Arceus (Arc Phone), hoàn thành chuỗi nhiệm vụ thu thập các Phiến Đá Hệ (Plates) và thổi Sáo Thiên Giới (Azure Flute) tại đỉnh đền Spear Pillar."
   },
   {
-    name: "Rayquaza (Mega Rayquaza)",
+    modelId: "leg02_mega_rayquaza",
+    name: "Rayquaza & Mega Rayquaza",
     region: "Hoenn",
     monument: "Tháp Bầu Trời (Sky Pillar)",
-    how: "Tìm tòa tháp cổ Sky Pillar vươn cao giữa đại dương hoặc núi cao, leo vượt tầng bẫy lên đỉnh tháp đặt Ngọc Lục Bảo / Triệu hồi để khiêu chiến Chúa Tể Bầu Trời."
+    how: "Tìm tòa tháp cổ Sky Pillar vươn cao giữa đại dương hoặc núi cao, leo vượt tầng bẫy lên đỉnh tháp đặt Ngọc Lục Bảo / học Dragon Ascent để hóa Mega Rayquaza!"
   },
   {
+    modelId: "leg03_mewtwo",
     name: "Mewtwo & Mew",
     region: "Kanto / Johto",
-    monument: "Phòng Thí Nghiệm Hoang Phế & Đền Rừng Cổ",
+    monument: "Phòng Thí Nghiệm Nhân Bản & Đền Rừng Cổ",
     how: "Khám phá Phòng Thí Nghiệm Nhân Bản (Cloning Lab) hoặc Đền Cổ Rừng Sâu (Jungle Temple Monument), kích hoạt buồng gen để đối đầu Mewtwo hùng mạnh."
   },
   {
-    name: "Groudon & Kyogre (Primal)",
+    modelId: "leg04_primal_groudon",
+    name: "Primal Groudon & Primal Kyogre",
     region: "Hoenn",
     monument: "Hang Động Dung Nham & Đền Đáy Đại Dương",
-    how: "Mang Hồng Ngọc (Red Orb) tới Hang Động Nguyên Thủy để thức tỉnh Groudon, và Lam Ngọc (Blue Orb) tới Đền Biển Sâu để đánh thức Kyogre."
+    how: "Mang Hồng Ngọc (Red Orb) tới Hang Động Nguyên Thủy để thức tỉnh Primal Groudon, và Lam Ngọc (Blue Orb) tới Đền Biển Sâu đánh thức Primal Kyogre."
   },
   {
-    name: "Lugia & Ho-Oh",
+    modelId: "leg05_lugia_hooh",
+    name: "Ho-Oh & Lugia",
     region: "Kanto / Johto",
-    monument: "Quần Đảo Xoáy Nước & Tháp Chuông Vàng (Bell Tower)",
-    how: "Thu thập Lông Vũ Bạc + Đá Xoáy Nước (Vortex Stone từ 3 Chim Huyền Thoại Articuno/Zapdos/Moltres) để thách đấu Lugia; mang Lông Vũ Cầu Vồng lên đỉnh Tháp Chuông gọi Ho-Oh."
+    monument: "Tháp Chuông Vàng (Bell Tower) & Quần Đảo Xoáy Nước",
+    how: "Mang Lông Vũ Cầu Vồng lên đỉnh Tháp Chuông gọi Ho-Oh; thu thập Lông Vũ Bạc + Đá Xoáy Nước (Vortex Stone từ 3 Chim Huyền Thoại) để thách đấu Lugia."
   },
   {
-    name: "Dialga • Palkia • Giratina",
+    modelId: "leg06_giratina",
+    name: "Giratina • Dialga • Palkia",
     region: "Sinnoh / Hisui",
     monument: "Cột Đá Thời Không & Thế Giới Méo Mó (Distortion World)",
     how: "Dùng Adamant Orb / Lustrous Orb và Chuỗi Đỏ (Red Chain từ bộ ba hồ Uxie, Mesprit, Azelf) tại Spear Pillar; bước qua cổng Không Gian Méo Mó để săn Giratina."
   },
   {
-    name: "Reshiram • Zekrom • Kyurem",
+    modelId: "leg07_zekrom",
+    name: "Zekrom • Reshiram • Kyurem",
     region: "Unova / Galar",
     monument: "Lâu Đài Rồng Cổ Unova & Hang Băng Tuyệt Đối",
-    how: "Sạc đầy Light Stone (Đá Ánh Sáng + Ngọc Lửa) để hồi sinh Reshiram, hoặc Dark Stone (Đá Bóng Tối + Ngọc Điện) để đánh thức Zekrom."
+    how: "Sạc đầy Dark Stone (Đá Bóng Tối + Ngọc Điện) để đánh thức Hắc Long Zekrom, hoặc Light Stone (Đá Ánh Sáng + Ngọc Lửa) để hồi sinh Bạch Long Reshiram."
   },
   {
-    name: "Zacian • Zamazenta • Eternatus",
+    modelId: "leg08_zacian",
+    name: "Crowned Zacian & Zamazenta",
     region: "Unova / Galar",
     monument: "Rừng Ngủ Say (Slumbering Weald) & Tháp Năng Lượng",
-    how: "Tìm Thanh Kiếm Gỉ Sét (Rusted Sword) và Khiên Gỉ Sét (Rusted Shield) tại đền cổ trong rừng sương mù để triệu hồi song vương Galar."
+    how: "Tìm Thanh Kiếm Gỉ Sét (Rusted Sword) và Khiên Gỉ Sét (Rusted Shield) tại đền cổ trong rừng sương mù để triệu hồi Kiếm Vương Crowned Zacian."
   },
   {
-    name: "Kubfu & Urshifu (2 Thế Võ)",
+    modelId: "leg09_urshifu",
+    name: "Urshifu & Kubfu (2 Thế Võ)",
     region: "Unova / Galar",
     monument: "Võ Đường Làng Truyền Thống & Song Tháp Ác / Thủy",
     how: "Tìm Võ Đường (Traditional Village Dojo), đánh bại Đại Sư Phụ Mustard để nhận Kubfu, sau đó chinh phục Tháp Nước hoặc Tháp Bóng Tối đọc Bí Kíp tiến hóa Urshifu!"
   },
   {
+    modelId: "leg10_darkrai",
     name: "Darkrai & Cresselia",
     region: "Sinnoh / Hisui",
     monument: "Đảo Trăng Non & Đảo Trăng Tròn",
     how: "Thổi Còi Trăng Khuyết (Newmoon Whistle) trong đêm tối để gọi Darkrai từ ác mộng, hoặc Còi Trăng Tròn (Fullmoon Whistle) để triệu hồi Cresselia."
   },
   {
-    name: "Bộ Ba Titan: Regirock • Regice • Registeel • Regigigas",
+    modelId: "leg11_regigigas",
+    name: "Regigigas & Bộ Ba Titan Golem",
     region: "Hoenn",
     monument: "Hầm Mộ Phong Ấn Cổ & Đền Băng Tuyết Snowpoint",
-    how: "Giải mã các hầm mộ đá, băng và thép bằng Bình Ấn (Urns) / Búa Titan để thu phục đủ bộ Golem, sau đó đánh thức Vua Khổng Lồ Regigigas."
+    how: "Giải mã các hầm mộ đá, băng và thép bằng Bình Ấn (Urns) / Búa Titan để thu phục đủ Regirock, Regice, Registeel, sau đó đánh thức Vua Khổng Lồ Regigigas."
   },
   {
-    name: "Keldeo & Bộ Tứ Kiếm Công Lý",
+    modelId: "leg12_keldeo",
+    name: "Keldeo Resolute & Bộ Tứ Công Lý",
     region: "Unova / Galar",
     monument: "Thánh Địa Kiếm Thánh (Cobalion, Terrakion, Virizion)",
     how: "Thu thập dấu chân (Footprints) trên khắp các quần xã để định vị bộ ba Kiếm Thánh, rồi nấu Cà Ri Công Lý (Curry of Justice) chuột phải để dụ Keldeo xuất hiện."
@@ -190,7 +202,7 @@ function copyPokemonInvite() {
     "⚡ SERVER POKÉMON COBBLEMON 3D 100% MOD - HUNGKAN ⚡",
     "• Phiên bản: Minecraft Fabric 1.21.1 (43 Mod: 1025+ Pokémon 3D, Cưỡi Thú Bay/Bơi, Tiến Hóa Mega/Terastal/Z-Move/Dynamax, 800+ HLV Gym, Raid Boss, 30+ Đền Huyền Thoại, Việt Hóa 100% + X3 FPS Laptop yếu!)",
     "• IP Radmin VPN: 26.232.81.138:25567 (Server treo ngầm 24/7, bấm vào là tự bật!)",
-    "• Tải file cài tự động 1-Click (.mrpack) & xem hướng dẫn tại: https://hungkanji.github.io/hungkanji-mc-web/mod-pokemon/"
+    "• Tải file cài tự động 1-Click (.mrpack) & xem Mô Hình 3D 360° tại: https://hungkanji.github.io/hungkanji-mc-web/mod-pokemon/"
   ].join("\n");
   copyText(text, "Đã copy bài mời chơi Server Pokémon 3D!");
 }
@@ -227,6 +239,11 @@ function renderLegendaries() {
 
   grid.innerHTML = filtered.map(item => `
     <div class="legend-card">
+      <div class="card-3d-wrap" onclick="open3DViewer('${item.modelId}')">
+        <img src="assets/models3d/renders/${item.modelId}.jpg" alt="${item.name} 3D Model" loading="lazy" />
+        <span class="tag-3d-corner">3D MODEL GỐC</span>
+        <span class="badge-3d-spin">🔄 Xoay 3D 360° &amp; Shiny ✨</span>
+      </div>
       <div class="legend-top">
         <div class="legend-name">👑 ${item.name}</div>
         <span class="legend-region">${item.region}</span>
@@ -235,15 +252,346 @@ function renderLegendaries() {
       <div class="legend-how">${item.how}</div>
     </div>
   `).join("");
+  attach3DTilt();
+}
+
+/* HOLOGRAPHIC 3D MOUSE-TILT EFFECT ON CARDS */
+function attach3DTilt() {
+  document.querySelectorAll(".card-3d-wrap").forEach(card => {
+    if (card.__tiltBound) return;
+    card.__tiltBound = true;
+    card.addEventListener("mousemove", e => {
+      const r = card.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(680px) rotateY(${(nx * 10).toFixed(2)}deg) rotateX(${(-ny * 10).toFixed(2)}deg)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
+}
+
+/* ============================================================================
+   ZERO-DEPENDENCY NATIVE WEBGL REAL-TIME 360° VOXEL / BEDROCK 3D VIEWER
+   ============================================================================ */
+const Viewer3D = {
+  gl: null,
+  prog: null,
+  posBuf: null,
+  uvBuf: null,
+  normBuf: null,
+  vertCount: 0,
+  texNormal: null,
+  texShiny: null,
+  hasShiny: false,
+  isShiny: false,
+  autoSpin: true,
+  isOpen: false,
+  rotX: 0.24,
+  rotY: -0.52,
+  camDist: 66,
+  dragging: false,
+  lastX: 0,
+  lastY: 0,
+  rafId: 0,
+  cache: {}
+};
+
+function initWebGLOnce() {
+  if (Viewer3D.gl) return true;
+  const canvas = document.getElementById("webgl-3d-canvas");
+  const gl = canvas.getContext("webgl", { alpha: true, antialias: true }) || canvas.getContext("experimental-webgl");
+  if (!gl) return false;
+  Viewer3D.gl = gl;
+
+  const vsSrc = `
+    attribute vec3 aPos;
+    attribute vec2 aUV;
+    attribute vec3 aNorm;
+    uniform mat4 uProj;
+    uniform mat4 uView;
+    uniform mat4 uModel;
+    varying vec2 vUV;
+    varying vec3 vNorm;
+    void main() {
+      vec4 wp = uModel * vec4(aPos, 1.0);
+      vNorm = mat3(uModel) * aNorm;
+      vUV = aUV;
+      gl_Position = uProj * uView * wp;
+    }
+  `;
+  const fsSrc = `
+    precision mediump float;
+    uniform sampler2D uTex;
+    varying vec2 vUV;
+    varying vec3 vNorm;
+    void main() {
+      vec4 tex = texture2D(uTex, vUV);
+      if (tex.a < 0.08) discard;
+      vec3 n = normalize(gl_FrontFacing ? vNorm : -vNorm);
+      vec3 keyDir = normalize(vec3(-0.48, 0.74, 0.47));
+      vec3 rimDir = normalize(vec3(0.58, 0.35, -0.73));
+      float diff = max(dot(n, keyDir), 0.0);
+      float rim = pow(max(dot(n, rimDir), 0.0), 1.8);
+      float amb = 0.54 + 0.12 * max(n.y, 0.0);
+      vec3 lit = tex.rgb * (amb + 0.56 * diff) + vec3(0.22, 0.65, 1.0) * (0.20 * rim);
+      gl_FragColor = vec4(min(lit, vec3(1.0)), 1.0);
+    }
+  `;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const p = gl.createProgram();
+  gl.attachShader(p, compile(gl.VERTEX_SHADER, vsSrc));
+  gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fsSrc));
+  gl.linkProgram(p);
+  Viewer3D.prog = p;
+  Viewer3D.posBuf = gl.createBuffer();
+  Viewer3D.uvBuf = gl.createBuffer();
+  Viewer3D.normBuf = gl.createBuffer();
+
+  // Pointer & Wheel Controls
+  const stage = document.getElementById("canvas-stage");
+  stage.addEventListener("pointerdown", e => {
+    Viewer3D.dragging = true;
+    Viewer3D.lastX = e.clientX;
+    Viewer3D.lastY = e.clientY;
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener("pointermove", e => {
+    if (!Viewer3D.dragging) return;
+    const dx = e.clientX - Viewer3D.lastX;
+    const dy = e.clientY - Viewer3D.lastY;
+    Viewer3D.lastX = e.clientX;
+    Viewer3D.lastY = e.clientY;
+    Viewer3D.rotY += dx * 0.011;
+    Viewer3D.rotX = Math.max(-1.35, Math.min(1.35, Viewer3D.rotX + dy * 0.011));
+  });
+  stage.addEventListener("pointerup", () => { Viewer3D.dragging = false; });
+  stage.addEventListener("pointercancel", () => { Viewer3D.dragging = false; });
+  stage.addEventListener("wheel", e => {
+    e.preventDefault();
+    Viewer3D.camDist = Math.max(30, Math.min(135, Viewer3D.camDist + e.deltaY * 0.05));
+  }, { passive: false });
+
+  window.addEventListener("keydown", e => {
+    if (e.key === "Escape" && Viewer3D.isOpen) close3DViewer();
+  });
+  return true;
+}
+
+function loadGLTexture(gl, url) {
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 212, 59, 255]));
+  const img = new Image();
+  img.onload = () => {
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  };
+  img.src = url;
+  return tex;
+}
+
+function computeFlatNormals(pos) {
+  const norms = new Float32Array(pos.length);
+  for (let i = 0; i < pos.length; i += 9) {
+    const ax = pos[i+3] - pos[i], ay = pos[i+4] - pos[i+1], az = pos[i+5] - pos[i+2];
+    const bx = pos[i+6] - pos[i], by = pos[i+7] - pos[i+1], bz = pos[i+8] - pos[i+2];
+    let nx = ay * bz - az * by;
+    let ny = az * bx - ax * bz;
+    let nz = ax * by - ay * bx;
+    const len = Math.hypot(nx, ny, nz) || 1;
+    nx /= len; ny /= len; nz /= len;
+    norms[i] = norms[i+3] = norms[i+6] = nx;
+    norms[i+1] = norms[i+4] = norms[i+7] = ny;
+    norms[i+2] = norms[i+5] = norms[i+8] = nz;
+  }
+  return norms;
+}
+
+function mat4Perspective(fovRad, aspect, near, far) {
+  const f = 1.0 / Math.tan(fovRad / 2);
+  const nf = 1 / (near - far);
+  return new Float32Array([
+    f / aspect, 0, 0, 0,
+    0, f, 0, 0,
+    0, 0, (far + near) * nf, -1,
+    0, 0, (2 * far * near) * nf, 0
+  ]);
+}
+
+function mat4Translation(tx, ty, tz) {
+  return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, tx,ty,tz,1]);
+}
+
+function mat4RotXY(rx, ry) {
+  const cx = Math.cos(rx), sx = Math.sin(rx);
+  const cy = Math.cos(ry), sy = Math.sin(ry);
+  // R_x(rx) * R_y(ry) in column-major
+  return new Float32Array([
+    cy, sx * sy, -cx * sy, 0,
+    0, cx, sx, 0,
+    sy, -sx * cy, cx * cy, 0,
+    0, 0, 0, 1
+  ]);
+}
+
+async function open3DViewer(modelId) {
+  if (!initWebGLOnce()) {
+    showToast("Trình duyệt không hỗ trợ WebGL 3D!");
+    return;
+  }
+  const modal = document.getElementById("modal-3d");
+  modal.classList.add("open");
+  Viewer3D.isOpen = true;
+  Viewer3D.isShiny = false;
+  resetView3D();
+
+  document.getElementById("modal-3d-title").textContent = "Đang tải mô hình 3D...";
+  try {
+    let data = Viewer3D.cache[modelId];
+    if (!data) {
+      const resp = await fetch(`assets/models3d/meshes/${modelId}.json`);
+      data = await resp.json();
+      data.posArr = new Float32Array(data.pos);
+      data.uvArr = new Float32Array(data.uv);
+      data.normArr = computeFlatNormals(data.posArr);
+      Viewer3D.cache[modelId] = data;
+    }
+
+    const gl = Viewer3D.gl;
+    gl.bindBuffer(gl.ARRAY_BUFFER, Viewer3D.posBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, data.posArr, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, Viewer3D.uvBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, data.uvArr, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, Viewer3D.normBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, data.normArr, gl.STATIC_DRAW);
+
+    Viewer3D.vertCount = data.posArr.length / 3;
+    Viewer3D.texNormal = loadGLTexture(gl, data.tex);
+    Viewer3D.texShiny = data.hasShiny ? loadGLTexture(gl, data.shinyTex) : Viewer3D.texNormal;
+    Viewer3D.hasShiny = !!data.hasShiny;
+
+    document.getElementById("modal-3d-title").textContent = `🧊 ${data.title}`;
+    const shinyBtn = document.getElementById("btn-3d-shiny");
+    shinyBtn.style.display = Viewer3D.hasShiny ? "inline-block" : "none";
+    shinyBtn.classList.remove("active");
+    shinyBtn.textContent = modelId === "step2_pokeball_3d" ? "🟣 Đổi Sang Master Ball 3D"
+      : modelId === "step8_raid_crystal" ? "🌈 Đổi Sang Tera Stellar 3D"
+      : "✨ Xem Phiên Bản SHINY";
+    document.getElementById("modal-3d-status").textContent = "Đang hiển thị: Màu Gốc Chuẩn";
+
+    cancelAnimationFrame(Viewer3D.rafId);
+    renderWebGLLoop();
+  } catch (err) {
+    document.getElementById("modal-3d-title").textContent = "Lỗi tải dữ liệu 3D!";
+  }
+}
+
+function close3DViewer() {
+  Viewer3D.isOpen = false;
+  document.getElementById("modal-3d").classList.remove("open");
+  cancelAnimationFrame(Viewer3D.rafId);
+}
+
+function toggleShiny3D() {
+  if (!Viewer3D.hasShiny) return;
+  Viewer3D.isShiny = !Viewer3D.isShiny;
+  const btn = document.getElementById("btn-3d-shiny");
+  btn.classList.toggle("active", Viewer3D.isShiny);
+  document.getElementById("modal-3d-status").textContent = Viewer3D.isShiny
+    ? "✨ Đang hiển thị: Phiên Bản Đặc Biệt / SHINY Hiếm!"
+    : "Đang hiển thị: Màu Gốc Chuẩn";
+}
+
+function toggleAutoSpin3D() {
+  Viewer3D.autoSpin = !Viewer3D.autoSpin;
+  const btn = document.getElementById("btn-3d-spin");
+  btn.classList.toggle("active", Viewer3D.autoSpin);
+  btn.textContent = Viewer3D.autoSpin ? "🔄 Tự Xoay: BẬT" : "⏸️ Tự Xoay: TẮT";
+}
+
+function resetView3D() {
+  Viewer3D.rotX = 0.22;
+  Viewer3D.rotY = -0.55;
+  Viewer3D.camDist = 64;
+}
+
+function renderWebGLLoop() {
+  if (!Viewer3D.isOpen) return;
+  const gl = Viewer3D.gl;
+  const canvas = gl.canvas;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.floor(canvas.clientWidth * dpr);
+  const h = Math.floor(canvas.clientHeight * dpr);
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+  }
+
+  if (Viewer3D.autoSpin && !Viewer3D.dragging) {
+    Viewer3D.rotY += 0.011;
+  }
+
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.clearColor(0, 0, 0, 0);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST);
+  gl.disable(gl.CULL_FACE);
+
+  const p = Viewer3D.prog;
+  gl.useProgram(p);
+
+  const proj = mat4Perspective(36 * Math.PI / 180, (canvas.width || 1) / (canvas.height || 1), 1.0, 400.0);
+  const view = mat4Translation(0, -1.0, -Viewer3D.camDist);
+  const model = mat4RotXY(Viewer3D.rotX, Viewer3D.rotY);
+
+  gl.uniformMatrix4fv(gl.getUniformLocation(p, "uProj"), false, proj);
+  gl.uniformMatrix4fv(gl.getUniformLocation(p, "uView"), false, view);
+  gl.uniformMatrix4fv(gl.getUniformLocation(p, "uModel"), false, model);
+
+  const aPos = gl.getAttribLocation(p, "aPos");
+  gl.bindBuffer(gl.ARRAY_BUFFER, Viewer3D.posBuf);
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+
+  const aUV = gl.getAttribLocation(p, "aUV");
+  gl.bindBuffer(gl.ARRAY_BUFFER, Viewer3D.uvBuf);
+  gl.enableVertexAttribArray(aUV);
+  gl.vertexAttribPointer(aUV, 2, gl.FLOAT, false, 0, 0);
+
+  const aNorm = gl.getAttribLocation(p, "aNorm");
+  gl.bindBuffer(gl.ARRAY_BUFFER, Viewer3D.normBuf);
+  gl.enableVertexAttribArray(aNorm);
+  gl.vertexAttribPointer(aNorm, 3, gl.FLOAT, false, 0, 0);
+
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, Viewer3D.isShiny ? Viewer3D.texShiny : Viewer3D.texNormal);
+  gl.uniform1i(gl.getUniformLocation(p, "uTex"), 0);
+
+  if (Viewer3D.vertCount > 0) {
+    gl.drawArrays(gl.TRIANGLES, 0, Viewer3D.vertCount);
+  }
+
+  Viewer3D.rafId = requestAnimationFrame(renderWebGLLoop);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Hero mod pills
   document.getElementById("hero-mod-pills").innerHTML = HERO_MOD_PILLS.map(p =>
     `<span style="font-size:0.74rem;font-weight:700;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#e2e8f0;">${p}</span>`
   ).join("");
 
-  // Keybinds
   const deck = document.getElementById("key-deck");
   deck.innerHTML = KEYBINDS.map((k, idx) => `
     <button class="key-btn ${idx === 0 ? 'active' : ''}" onclick="selectKeybind(${idx})">
@@ -253,10 +601,9 @@ document.addEventListener("DOMContentLoaded", () => {
   `).join("");
   selectKeybind(0);
 
-  // Legendaries
   renderLegendaries();
+  attach3DTilt();
 
-  // Full mod categories
   document.getElementById("full-mods-grid").innerHTML = MOD_CATEGORIES.map(c => `
     <div class="mech-card">
       <div class="mech-icon">${c.icon}</div>
