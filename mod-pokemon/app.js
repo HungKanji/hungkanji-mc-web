@@ -1,75 +1,73 @@
 const HERO_MOD_PILLS = [
-  "🔴 Cobblemon 1.8.4 (1025+ Pokémon 3D & Thú Cưỡi)",
-  "🧬 Cobblemon: Mega Showdown (Mega/Tera/Z/Dynamax)",
-  "🏅 Radical Trainers (800+ HLV, Gym, Elite 4)",
-  "👑 Legendary Monuments (30+ Đền Huyền Thoại)",
-  "🌩️ Cobblemon Raid Dens (Đánh Boss Raid Co-op)",
-  "🏥 Cobblemon Additions (Làng PokéCenter & PokéMart)",
-  "📡 CobbleNav (Radar Dò Tỷ Lệ & PokéFinder)",
-  "💰 CobbleDollars (Tiền Thưởng & Shop NPC)",
-  "⚔️ Fight or Flight Reborn (Chiến Đấu Sinh Tồn)",
-  "💿 SimpleTMs (Đĩa Kỹ Năng TM & TR)",
-  "✨ Spawn Notification (Báo Động Shiny & Huyền Thoại)",
-  "🎯 Catch Rate Display (% Tỷ Lệ Bắt Thực Tế)",
-  "🗿 Waystones + 🎒 Balo Du Hành + 🗺️ Xaero Map",
-  "🚀 Sodium + Lithium + FerriteCore + EntityCulling (X3 FPS)",
+  "🔴 Pixelmon Reforged 9.4.5 (900+ Pokémon 3D Đa Giác Mượt)",
+  "🧬 Tiến Hóa Mega • Primal • Terastal • Z-Move • Dynamax",
+  "HUD Tròn Góc Trái & Thanh Chiến Đấu Đỏ Chuẩn Pixelmon",
+  "🌩️ Hang Ổ Max Raid & Tera Raid Boss Co-op 4 Người",
+  "🏛️ Đền Thờ Huyền Thoại, Thị Trấn Gym & Không Gian Ultra",
+  "🧭 La Bàn Thám Hiểm (Dò Đền Thần Thú, Phòng Gym, PokéCenter)",
+  "🧭 La Bàn Thiên Nhiên (Dò Quần Xã Pokémon Hiếm & Huyền Thoại)",
+  "🏥 Trung Tâm PokéCenter, Y Tá Joy, PokéMart & Máy Nhân Bản Mewtwo",
+  "🃏 Thẻ Bài Pokémon TCG + 🥚 Nhà Trẻ Ấp Trứng Day Care",
+  "🌍 Địa Hình Sử Thi Terralith 2.6 + Tectonic 3.0",
+  "🗿 Trụ Dịch Chuyển Waystones + 🎒 Balo Du Hành + 🗺️ Xaero Map",
+  "🚀 Sodium + Lithium + FerriteCore + ModernFix + EntityCulling (X3 FPS)",
   "🛡️ Packet Fixer (Chống Văng Mạng Tuyệt Đối)"
 ];
 
 const KEYBINDS = [
   {
     key: "R",
-    label: "Gọi / Thu Pokémon",
-    title: "Phím [R] — Chọn Starter, Ném Pokémon Ra Chiến Đấu & Thu Về",
-    desc: "Lần đầu vào server, bấm [R] để chọn Pokémon khởi đầu. Khi đã có Pokémon, ngắm vào Pokémon hoang dã hoặc HLV NPC rồi bấm [R] để ném Pokémon của bạn vào giao chiến! Ngắm lên không trung bấm [R] để gọi Pokémon đi dạo cùng hoặc thu lại vào bóng."
-  },
-  {
-    key: "M",
-    label: "Menu Đội Hình",
-    title: "Phím [M] — Quản Lý Đội Hình, Xem Chỉ Số IV/EV & Học Chiêu",
-    desc: "Mở giao diện tổng quan 6 Pokémon trong đội: kiểm tra Hệ, Tính cách (Nature), Đặc tính (Ability), chỉ số IV/EV, đổi tự do các chiêu thức đã học và bấm nút [Tiến Hóa] ngay khi Pokémon đủ cấp độ (không lo tiến hóa nhầm lúc chưa muốn!)."
+    label: "Ném / Thu Pokémon",
+    title: "Phím [R] — Ném Pokémon Ra Giao Chiến, Cưỡi Thú & Thu Hồi Vào Bóng",
+    desc: "Vừa vào Server, bảng chọn 27 Pokémon Khởi Đầu 3D mượt sẽ tự hiện ra! Sau khi chọn xong, ngắm vào Pokémon hoang dã hoặc Huấn Luyện Viên NPC rồi bấm [R] để ném Pokémon vào trận chiến (thanh chiến đấu đỏ chuẩn Pixelmon). Ngắm ra đất trống bấm [R] để gọi Pokémon ra đi cùng hoặc chuột phải leo lên cưỡi bay lượn!"
   },
   {
     key: "↑ / ↓",
-    label: "Đổi Ô Pokémon",
-    title: "Phím Mũi Tên [Lên / Xuống] (hoặc Con Lăn) — Chọn Nhanh Pokémon",
-    desc: "Chuyển nhanh Pokémon đang được chọn trên thanh HUD bên trái màn hình trước khi bấm [R] ném ra trận, cực tiện khi cần đổi sang Pokémon khắc hệ!"
+    label: "Đổi Ô Đội Hình",
+    title: "Phím Mũi Tên [Lên / Xuống] — Chọn Pokémon Trên HUD Tròn Góc Trái",
+    desc: "Chuyển nhanh Pokémon đang sáng khung trên danh sách avatar tròn góc trên bên trái màn hình trước khi bấm [R] tung ra sân hoặc cưỡi bay."
   },
   {
-    key: "Shift+RChuột",
-    label: "Cưỡi & Tương Tác",
-    title: "Giữ [Shift + Chuột Phải] Vào Pokémon Của Bạn — Cưỡi Thú / Cho Ăn",
-    desc: "Mở vòng tròn tương tác trực tiếp với Pokémon đang đi cạnh bạn: leo lên lưng Cưỡi Bay / Bơi / Phi Nước Đại (Cobblemon 1.8.4), đặt lên vai, gắn vật phẩm giữ (Held Item như Đá Mega / Lucky Egg) hoặc cho ăn kẹo EXP."
+    key: "I",
+    label: "Từ Điển Pokédex",
+    title: "Phím [I] — Mở Từ Điển Pokédex 3D (Tra Nơi Xuất Hiện & Tiến Hóa)",
+    desc: "Tra cứu trực tiếp trong game: Quần xã (Biome) & khung giờ xuất hiện của từng Pokémon, điều kiện Tiến Hóa, danh sách Chiêu thức lên cấp, đĩa TM/TR, Tương khắc hệ và Vật phẩm rơi ra!"
   },
   {
-    key: "B",
-    label: "Balo Du Hành",
-    title: "Phím [B] — Mở Nhanh Balo Du Hành (Traveler's Backpack)",
-    desc: "Mở ngay chiếc Balo mở rộng trên lưng mà không cần đặt xuống đất — kèm bàn chế tạo mini và bình chứa chất lỏng cực tiện khi đi thám hiểm Đền Huyền Thoại xa nhà."
+    key: "G / V",
+    label: "Kỹ Năng Ngoài Đời",
+    title: "Phím [G] Dùng & [V] Đổi Kỹ Năng Ngoài Đời (Move Skill)",
+    desc: "Gọi Pokémon ra ngoài rồi bấm [G] để thi triển kỹ năng thực địa cực đỉnh: Cảm Biến Dò Quặng phát sáng xuyên đá, Chặt Cây, Đập Đá, Phun Lửa Nung Lò, Húc Cây tìm thú hiếm, hoặc Mở Cổng Không Gian Ultra (Ultra Wormhole)!"
   },
   {
-    key: "J / U",
-    label: "Bản Đồ Thế Giới",
-    title: "Phím [J] / [M] (Xaero Map) & [U] — Bản Đồ Toàn Lục Địa & Waypoint",
-    desc: "Mở Bản Đồ Thế Giới toàn màn hình để nhìn rõ hình dáng các Làng PokéCenter, Đền Thờ Huyền Thoại, Hang Ổ Raid xung quanh và bấm [U] đánh dấu tọa độ quan trọng."
+    key: "N",
+    label: "Nhiệm Vụ & Gym",
+    title: "Phím [N] — Mở Nhật Ký Nhiệm Vụ & Đề Tài Nghiên Cứu (Quests & Research)",
+    desc: "Xem tiến độ các chuỗi nhiệm vụ cốt truyện từ NPC trong làng, thử thách Phòng Gym các hệ (Rồng, Điện, Lửa, Băng, Tiên, Thép...) và nhận thưởng lớn ngay khi hoàn thành!"
+  },
+  {
+    key: "P / O",
+    label: "Cài Đặt HUD",
+    title: "Phím [P] Cài Đặt Pixelmon & Phím [O] Thu Gọn HUD Đội Hình",
+    desc: "Bấm [O] để phóng to / thu gọn thanh đội hình bên trái màn hình; bấm [P] để tùy chỉnh giao diện HUD Pixelmon, trang phục phụ kiện (Vòng Mega, Vòng Dynamax, Bùa Shiny) theo ý thích."
+  },
+  {
+    key: "La Bàn",
+    label: "Dò Đền & Quần Xã",
+    title: "Cầm La Bàn Thám Hiểm / La Bàn Thiên Nhiên + [Chuột Phải]",
+    desc: "Chế tạo Explorer's Compass (La Bàn Thám Hiểm) để định vị chính xác tọa độ Đền Thờ Huyền Thoại, Thị Trấn Phòng Gym, Hang Ổ Raid; và Nature's Compass (La Bàn Thiên Nhiên) để tìm đúng Quần Xã có Thần Thú xuất hiện!"
+  },
+  {
+    key: "B & M",
+    label: "Balo & Bản Đồ",
+    title: "Phím [B] Mở Balo Du Hành & Phím [M] Mở Bản Đồ Thế Giới Xaero",
+    desc: "Bấm [B] mở Balo mở rộng đeo sau lưng kèm bàn chế tạo mini; bấm [M] mở Bản Đồ Toàn Lục Địa (chuột phải lên bản đồ để đặt Waypoint đánh dấu Đền Thờ hoặc PokéCenter)."
   },
   {
     key: "JEI (E)",
     label: "Tra Công Thức",
     title: "Mở Túi Đồ [E] + Ô Tìm Kiếm JEI Bên Phải — Xem Mọi Công Thức Chế Tạo",
-    desc: "Gõ tên bất kỳ vật phẩm nào (VD: 'Ball', 'Healing', 'PC', 'PokéNav', 'Omni', 'TM') vào thanh tìm kiếm bên phải túi đồ rồi bấm [R] vào vật phẩm đó để xem chính xác công thức ghép!"
-  },
-  {
-    key: "G",
-    label: "Lệnh Gậy Chiến",
-    title: "Cầm Gậy Poke Staff / Phím Chiến Đấu Sinh Tồn (Fight or Flight)",
-    desc: "Khi đi khám phá hang tối hoặc gặp Zombie/Creeper/Pokémon hung dữ, Pokémon bạn gọi ra ngoài sẽ tự động tung kỹ năng bảo vệ chủ nhân theo thời gian thực!"
-  },
-  {
-    key: "Chuột Phải",
-    label: "Ném Poké Ball",
-    title: "Cầm Poké Ball + [Chuột Phải] — Thu Phục Ngoài Đời Hoặc Trong Trận",
-    desc: "Nhìn lên Pokémon hoang dã để thấy % Tỷ Lệ Bắt (Catch Rate Display) ngay trên đầu! Tuyệt chiêu chuẩn: Vào trận đánh kéo máu Pokémon xuống vùng Vàng/Đỏ + gây Ngủ/Tê Liệt để tỷ lệ thu phục tăng vọt gấp 3–5 lần."
+    desc: "Gõ tên vật phẩm tiếng Việt hoặc tiếng Anh (VD: 'Ball', 'Đe', 'Máy Hồi Máu', 'La Bàn', 'Balo', 'Waystone') vào ô JEI bên phải túi đồ rồi bấm [R] lên vật phẩm để xem công thức ghép và tỷ lệ rơi!"
   }
 ];
 
@@ -78,108 +76,108 @@ const LEGENDARIES = [
     modelId: "leg01_arceus",
     name: "Arceus (Đấng Sáng Thế)",
     region: "Sinnoh / Hisui",
-    monument: "Đền Thờ Đỉnh Thương Không (Spear Pillar) & Arc Phone",
-    how: "Chế tạo Điện Thoại Arceus (Arc Phone), hoàn thành chuỗi nhiệm vụ thu thập các Phiến Đá Hệ (Plates) và thổi Sáo Thiên Giới (Azure Flute) tại đỉnh đền Spear Pillar."
+    monument: "Chén Thánh Arceus (Arc Chalice) & Tế Đàn Thời Không (Spear Pillar)",
+    how: "Thu thập đủ 17 Phiến Đá Hệ (Plates) đặt vào Chén Thánh Arc Chalice để kết tinh Sáo Thiên Giới (Azure Flute), sau đó thổi sáo trên Tế Đàn Thời Không để triệu hồi Arceus 3D!"
   },
   {
     modelId: "leg02_mega_rayquaza",
     name: "Rayquaza & Mega Rayquaza",
     region: "Hoenn",
-    monument: "Tháp Bầu Trời (Sky Pillar)",
-    how: "Tìm tòa tháp cổ Sky Pillar vươn cao giữa đại dương hoặc núi cao, leo vượt tầng bẫy lên đỉnh tháp đặt Ngọc Lục Bảo / học Dragon Ascent để hóa Mega Rayquaza!"
+    monument: "Đỉnh Núi Cao (Mountain Peaks) Lúc Hoàng Hôn / Bình Minh",
+    how: "Dùng La Bàn Thiên Nhiên tìm đỉnh núi cao lúc Bình Minh/Hoàng Hôn để săn Rayquaza. Chỉ cần cho Rayquaza học tuyệt kỹ Dragon Ascent (Họa Long Điểm Tinh) là hóa Mega Rayquaza ngay trong trận mà không cần cầm Đá Mega!"
   },
   {
     modelId: "leg03_mewtwo",
     name: "Mewtwo & Mew",
     region: "Kanto / Johto",
-    monument: "Phòng Thí Nghiệm Nhân Bản & Đền Rừng Cổ",
-    how: "Khám phá Phòng Thí Nghiệm Nhân Bản (Cloning Lab) hoặc Đền Cổ Rừng Sâu (Jungle Temple Monument), kích hoạt buồng gen để đối đầu Mewtwo hùng mạnh."
+    monument: "Đền Rừng Sâu (Jungle Temple) & Máy Nhân Bản (Cloning Machine)",
+    how: "Thu phục Mew huyền ảo tại quần xã Rừng Nhiệt Đới (Jungle Hills/Temple), sau đó chế tạo Máy Nhân Bản (Cloning Machine) đặt Mew cùng Khối Kim Cương vào buồng gen để tái sinh chiến thần Mewtwo!"
   },
   {
     modelId: "leg04_primal_groudon",
     name: "Primal Groudon & Primal Kyogre",
     region: "Hoenn",
-    monument: "Hang Động Dung Nham & Đền Đáy Đại Dương",
-    how: "Mang Hồng Ngọc (Red Orb) tới Hang Động Nguyên Thủy để thức tỉnh Primal Groudon, và Lam Ngọc (Blue Orb) tới Đền Biển Sâu đánh thức Primal Kyogre."
+    monument: "Sa Mạc Nắng Gắt & Vực Biển Sâu Mưa Bão",
+    how: "Săn Groudon tại quần xã Sa Mạc/Badlands ngày nắng và Kyogre dưới Đại Dương Sâu đêm mưa; gắn Hồng Ngọc (Red Orb) / Lam Ngọc (Blue Orb) để tự động Hồi Nguyên Thủy (Primal Reversion) ngay khi ra sân!"
   },
   {
     modelId: "leg05_lugia_hooh",
     name: "Ho-Oh & Lugia",
     region: "Kanto / Johto",
-    monument: "Tháp Chuông Vàng (Bell Tower) & Quần Đảo Xoáy Nước",
-    how: "Mang Lông Vũ Cầu Vồng lên đỉnh Tháp Chuông gọi Ho-Oh; thu thập Lông Vũ Bạc + Đá Xoáy Nước (Vortex Stone từ 3 Chim Huyền Thoại) để thách đấu Lugia."
+    monument: "Chuông Pha Lê (Clear Bell) & Chuông Thủy Triều (Tidal Bell)",
+    how: "Treo Chuông Pha Lê dưới mái hiên để ngân vang gọi Phượng Hoàng Lửa Ho-Oh lúc hoàng hôn, hoặc treo Chuông Thủy Triều / kích hoạt Đền Đại Dương bằng Ngọc Thần để triệu hồi Lugia!"
   },
   {
     modelId: "leg06_giratina",
     name: "Giratina • Dialga • Palkia",
     region: "Sinnoh / Hisui",
-    monument: "Cột Đá Thời Không & Thế Giới Méo Mó (Distortion World)",
-    how: "Dùng Adamant Orb / Lustrous Orb và Chuỗi Đỏ (Red Chain từ bộ ba hồ Uxie, Mesprit, Azelf) tại Spear Pillar; bước qua cổng Không Gian Méo Mó để săn Giratina."
+    monument: "Tế Đàn Thời Không (Timespace Altar — Đền Spear Pillar)",
+    how: "Thu phục bộ ba Thần Hồ (Uxie, Mesprit, Azelf) rèn thành Xích Đỏ (Red Chain), đặt lên Tế Đàn Thời Không kèm Ngọc Kim Cương (Dialga), Ngọc Bạch Châu (Palkia) hoặc Ngọc Bạch Kim (Giratina Origin)!"
   },
   {
     modelId: "leg07_zekrom",
     name: "Zekrom • Reshiram • Kyurem",
     region: "Unova / Galar",
-    monument: "Lâu Đài Rồng Cổ Unova & Hang Băng Tuyệt Đối",
-    how: "Sạc đầy Dark Stone (Đá Bóng Tối + Ngọc Điện) để đánh thức Hắc Long Zekrom, hoặc Light Stone (Đá Ánh Sáng + Ngọc Lửa) để hồi sinh Bạch Long Reshiram."
+    monument: "Đền Tam Long (Tao Trio Shrine) & Máy Dung Hợp ADN",
+    how: "Dùng La Bàn Thám Hiểm tìm Đền Tam Long, đặt Hắc Thạch (Dark Stone) hoặc Bạch Thạch (Light Stone) đã nạp đầy năng lượng để đánh thức Hắc Long Zekrom, Bạch Long Reshiram và dung hợp cùng Kyurem!"
   },
   {
     modelId: "leg08_zacian",
     name: "Crowned Zacian & Zamazenta",
     region: "Unova / Galar",
-    monument: "Rừng Ngủ Say (Slumbering Weald) & Tháp Năng Lượng",
-    how: "Tìm Thanh Kiếm Gỉ Sét (Rusted Sword) và Khiên Gỉ Sét (Rusted Shield) tại đền cổ trong rừng sương mù để triệu hồi Kiếm Vương Crowned Zacian."
+    monument: "Rừng Cổ Đại & Thanh Kiếm / Chiếc Khiên Vương",
+    how: "Thu phục Zacian và Zamazenta tại quần xã Rừng Cổ, sau đó cho cầm Thanh Kiếm Gỉ Sét (Rusted Sword) / Chiếc Khiên Gỉ Sét (Rusted Shield) để khoác giáp vàng Crowned Kiếm Vương!"
   },
   {
     modelId: "leg09_urshifu",
     name: "Urshifu & Kubfu (2 Thế Võ)",
     region: "Unova / Galar",
-    monument: "Võ Đường Làng Truyền Thống & Song Tháp Ác / Thủy",
-    how: "Tìm Võ Đường (Traditional Village Dojo), đánh bại Đại Sư Phụ Mustard để nhận Kubfu, sau đó chinh phục Tháp Nước hoặc Tháp Bóng Tối đọc Bí Kíp tiến hóa Urshifu!"
+    monument: "Bảo Tháp Ác Đạo (Tower of Darkness) & Bảo Tháp Thủy Đạo",
+    how: "Dùng La Bàn Thám Hiểm định vị Bảo Tháp Ác Đạo hoặc Thủy Đạo, huấn luyện Kubfu chinh phục đỉnh tháp và lĩnh ngộ Bí Kíp để tiến hóa thành Võ Thần Urshifu Nhất Kích / Liên Kích!"
   },
   {
     modelId: "leg10_darkrai",
     name: "Darkrai & Cresselia",
     region: "Sinnoh / Hisui",
-    monument: "Đảo Trăng Non & Đảo Trăng Tròn",
-    how: "Thổi Còi Trăng Khuyết (Newmoon Whistle) trong đêm tối để gọi Darkrai từ ác mộng, hoặc Còi Trăng Tròn (Fullmoon Whistle) để triệu hồi Cresselia."
+    monument: "Tế Đàn Ác Mộng (Darkrai Altar) Đêm Trăng Non",
+    how: "Kích hoạt Tế Đàn Ác Mộng hoặc săn tại Rừng Tối (Dark Forest) đúng vào đêm Trăng Non để chạm trán Chúa Tể Ác Mộng Darkrai; và đêm Trăng Tròn tại Rừng Bạch Dương để gặp Cresselia."
   },
   {
     modelId: "leg11_regigigas",
     name: "Regigigas & Bộ Ba Titan Golem",
     region: "Hoenn",
-    monument: "Hầm Mộ Phong Ấn Cổ & Đền Băng Tuyết Snowpoint",
-    how: "Giải mã các hầm mộ đá, băng và thép bằng Bình Ấn (Urns) / Búa Titan để thu phục đủ Regirock, Regice, Registeel, sau đó đánh thức Vua Khổng Lồ Regigigas."
+    monument: "Hầm Mộ Phong Ấn Cổ (Regi Shrines) & Hang Ngầm Sâu",
+    how: "Khám phá các Đền Phong Ấn thu phục đủ bộ Titan (Regirock, Regice, Registeel, Regieleki, Regidrago) trong đội hình để giải ấn đánh thức Đại Vương Khổng Lồ Regigigas!"
   },
   {
     modelId: "leg12_keldeo",
     name: "Keldeo Resolute & Bộ Tứ Công Lý",
     region: "Unova / Galar",
-    monument: "Thánh Địa Kiếm Thánh (Cobalion, Terrakion, Virizion)",
-    how: "Thu thập dấu chân (Footprints) trên khắp các quần xã để định vị bộ ba Kiếm Thánh, rồi nấu Cà Ri Công Lý (Curry of Justice) chuột phải để dụ Keldeo xuất hiện."
+    monument: "Bờ Suối Rừng Xanh & Tuyệt Kỹ Thánh Kiếm (Secret Sword)",
+    how: "Thu phục bộ ba Kiếm Thánh (Cobalion, Terrakion, Virizion) và Keldeo bên bờ sông rừng rậm; dạy tuyệt kỹ Secret Sword để Keldeo thức tỉnh hình thái Giác Ngộ (Resolute Form)!"
   }
 ];
 
 const MOD_CATEGORIES = [
   {
     icon: "🔴",
-    title: "Cốt Lõi Pokémon & Biến Hình",
-    desc: "Cobblemon 1.8.4 (1025+ Pokémon 3D, Thú cưỡi Bay/Bơi/Chạy, Pokédex, Hóa thạch, Nấu ăn), Cobblemon: Mega Showdown 1.4 (Mega, Terastal, Z-Move, Dynamax, Primal, Ultra Burst), SimpleTMs (Đĩa TM/TR)."
+    title: "Cốt Lõi Pixelmon Reforged 9.4.5 (3D Mượt)",
+    desc: "Bản Pixelmon 9.4.5 chính thức mới nhất cho NeoForge 1.21.1: 900+ Pokémon mô hình 3D đa giác mượt chuẩn game gốc, HUD tròn góc trái & thanh chiến đấu đỏ, Cưỡi Thú Bay/Bơi/Chạy, Tiến Hóa Mega, Primal, Terastal, Z-Move, Dynamax/Gigantamax, Nhà Trẻ Ấp Trứng & Thẻ Bài TCG."
   },
   {
-    icon: "👑",
-    title: "Đền Huyền Thoại, Gym & Raid Boss",
-    desc: "Legendary Monuments 8.2 (30+ Đền Thờ Thần Thú & Arc Phone), Radical Cobblemon Trainers 0.19.2 (800+ HLV, 8 Gym, Team Rocket, Elite 4), Cobblemon Raid Dens 0.14.11 (Hang Ổ Raid Co-op Tier 1–7), Cobblemon Additions 5.0 (Làng PokéCenter & PokéMart)."
+    icon: "🏛️",
+    title: "Đền Thờ Huyền Thoại, Thị Trấn Gym & Raid Boss",
+    desc: "Hệ thống Thị Trấn Phòng Gym các hệ (Rồng, Điện, Lửa, Nước, Băng, Tiên, Thép, Đất, Cỏ, Ma), Hang Ổ Max Raid & Tera Raid Co-op 4 người, Đền Thờ Tam Điểu, Tế Đàn Thời Không Arceus/Dialga/Palkia/Giratina, Trung Tâm PokéCenter, PokéMart & Chiều Không Gian Ultra Space."
   },
   {
-    icon: "📡",
-    title: "Radar, Kinh Tế & Sinh Tồn Tiện Ích",
-    desc: "CobbleNav (Máy dò tỷ lệ & PokéFinder), CobbleDollars (Tiền tệ & Thương nhân PokéMart), Fight or Flight Reborn (Chiến đấu sinh tồn thực), Spawn Notification (Báo Shiny/Huyền Thoại), Capture XP, Catch Rate Display, Waystones, Traveler's Backpack, JEI, Jade, Xaero's World Map & Minimap."
+    icon: "🧭",
+    title: "La Bàn Dò Đền/Biome, Địa Hình Sử Thi & Tiện Ích",
+    desc: "Explorer's Compass (dò tọa độ Đền Huyền Thoại, Gym, PokéCenter), Nature's Compass (dò Quần Xã săn Thần Thú), Terralith 2.6 + Tectonic 3.0 (địa hình núi non đại lục hùng vĩ), Waystones (Trụ dịch chuyển), Traveler's Backpack (Balo du hành), JEI, Jade, Xaero's World Map & Minimap."
   },
   {
     icon: "🚀",
-    title: "Tối Ưu X3 FPS Laptop Yếu & Chống Văng",
-    desc: "Sodium 0.8.15, Lithium 0.15.4, FerriteCore 7.0.3 (giảm 45% RAM), EntityCulling, ImmediatelyFast (đã tinh chỉnh an toàn tuyệt đối cho font tiếng Việt), Packet Fixer 3.3.1 (mở khóa giới hạn gói tin chống văng mạng)."
+    title: "Tối Ưu X3 FPS Laptop Yếu & Chống Văng Mạng",
+    desc: "Sodium 0.8.15, Lithium 0.15.4, ModernFix 5.29, FerriteCore 7.0.3 (giảm 45% RAM), EntityCulling, ImmediatelyFast (đã khóa an toàn tuyệt đối cho font tiếng Việt không bao giờ vỡ dấu), Packet Fixer 3.3.1 (chống văng gói tin lớn khi vào Server)."
   }
 ];
 
@@ -199,17 +197,17 @@ function copyText(txt, msg) {
 
 function copyTLauncherOneLiner() {
   const cmd = `powershell -NoExit -ep Bypass -c "iex([Text.Encoding]::UTF8.GetString((New-Object Net.WebClient).DownloadData('https://hungkanji.github.io/hungkanji-mc-web/mod-pokemon/tl.ps1')))"`;
-  copyText(cmd, "Đã copy lệnh tự cài TLauncher! Hãy bấm Win + R rồi Ctrl + V và Enter!");
+  copyText(cmd, "Đã copy lệnh tự cài Pixelmon TLauncher! Hãy bấm Win + R rồi Ctrl + V và Enter!");
 }
 
 function copyPokemonInvite() {
   const text = [
-    "⚡ SERVER POKÉMON COBBLEMON 3D 100% MOD - HUNGKAN ⚡",
-    "• Phiên bản: Minecraft Fabric 1.21.1 (43 Mod: 1025+ Pokémon 3D, Cưỡi Thú Bay/Bơi, Tiến Hóa Mega/Terastal/Z-Move/Dynamax, 800+ HLV Gym, Raid Boss, 30+ Đền Huyền Thoại, Việt Hóa 100% + X3 FPS Laptop yếu!)",
+    "⚡ SERVER PIXELMON 3D ULTIMATE 9.4.5 (100% MOD MÔ HÌNH 3D MƯỢT) - HUNGKAN ⚡",
+    "• Phiên bản: Minecraft NeoForge 1.21.1 (Pixelmon Reforged 9.4.5 — Mô hình Pokémon 3D đa giác mượt chuẩn game gốc, HUD tròn góc trái, Cưỡi Thú Bay/Bơi, Tiến Hóa Mega/Primal/Terastal/Z-Move/Dynamax, Phòng Gym, Raid Boss, Đền Huyền Thoại, La Bàn Dò Đền, Việt Hóa Sâu + X3 FPS Laptop yếu!)",
     "• IP Radmin VPN: 26.232.81.138:25567 (Server treo ngầm 24/7, bấm vào là tự bật!)",
     "• Có sẵn Bộ Tự Cài 1-Click cho cả TLAUNCHER (.bat) lẫn Lunar/Modrinth (.mrpack) tại: https://hungkanji.github.io/hungkanji-mc-web/mod-pokemon/"
   ].join("\n");
-  copyText(text, "Đã copy bài mời chơi Server Pokémon 3D!");
+  copyText(text, "Đã copy bài mời chơi Server Pixelmon 3D Ultimate!");
 }
 
 function selectKeybind(idx) {
@@ -217,7 +215,7 @@ function selectKeybind(idx) {
   Array.from(deck.children).forEach((el, i) => el.classList.toggle("active", i === idx));
   const item = KEYBINDS[idx];
   document.getElementById("key-detail").innerHTML = `
-    <div style="font-size:0.76rem;font-weight:900;color:var(--poke-yellow);letter-spacing:0.06em;margin-bottom:8px;">CHI TIẾT THAO TÁC TRONG GAME</div>
+    <div style="font-size:0.76rem;font-weight:900;color:var(--poke-yellow);letter-spacing:0.06em;margin-bottom:8px;">CHI TIẾT THAO TÁC TRONG PIXELMON 3D</div>
     <div style="display:inline-block;align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:1.45rem;font-weight:900;padding:8px 18px;border-radius:12px;background:rgba(255,212,59,0.16);border:1.5px solid var(--poke-yellow);color:var(--poke-yellow);margin-bottom:14px;">
       [${item.key}]
     </div>
@@ -245,8 +243,8 @@ function renderLegendaries() {
   grid.innerHTML = filtered.map(item => `
     <div class="legend-card">
       <div class="card-3d-wrap" onclick="open3DViewer('${item.modelId}')">
-        <img src="assets/models3d/renders/${item.modelId}.jpg" alt="${item.name} 3D Model" loading="lazy" />
-        <span class="tag-3d-corner">3D MODEL GỐC</span>
+        <img src="assets/models3d/renders/${item.modelId}.jpg" alt="${item.name} 3D Smooth Model" loading="lazy" />
+        <span class="tag-3d-corner">3D PIXELMON MƯỢT</span>
         <span class="badge-3d-spin">🔄 Xoay 3D 360° &amp; Shiny ✨</span>
       </div>
       <div class="legend-top">
@@ -278,7 +276,7 @@ function attach3DTilt() {
 }
 
 /* ============================================================================
-   ZERO-DEPENDENCY NATIVE WEBGL REAL-TIME 360° VOXEL / BEDROCK 3D VIEWER
+   ZERO-DEPENDENCY NATIVE WEBGL REAL-TIME 360° SMOOTH HIGH-POLY BMD 3D VIEWER
    ============================================================================ */
 const Viewer3D = {
   gl: null,
@@ -293,9 +291,11 @@ const Viewer3D = {
   isShiny: false,
   autoSpin: true,
   isOpen: false,
-  rotX: 0.24,
-  rotY: -0.52,
-  camDist: 66,
+  rotX: 0.20,
+  rotY: -0.50,
+  defaultRotX: 0.20,
+  defaultRotY: -0.50,
+  camDist: 64,
   dragging: false,
   lastX: 0,
   lastY: 0,
@@ -335,12 +335,12 @@ function initWebGLOnce() {
       vec4 tex = texture2D(uTex, vUV);
       if (tex.a < 0.08) discard;
       vec3 n = normalize(gl_FrontFacing ? vNorm : -vNorm);
-      vec3 keyDir = normalize(vec3(-0.48, 0.74, 0.47));
-      vec3 rimDir = normalize(vec3(0.58, 0.35, -0.73));
+      vec3 keyDir = normalize(vec3(-0.46, 0.72, 0.52));
+      vec3 rimDir = normalize(vec3(0.60, 0.35, -0.72));
       float diff = max(dot(n, keyDir), 0.0);
-      float rim = pow(max(dot(n, rimDir), 0.0), 1.8);
-      float amb = 0.54 + 0.12 * max(n.y, 0.0);
-      vec3 lit = tex.rgb * (amb + 0.56 * diff) + vec3(0.22, 0.65, 1.0) * (0.20 * rim);
+      float rim = pow(max(dot(n, rimDir), 0.0), 2.0);
+      float amb = 0.55 + 0.13 * max(n.y, 0.0);
+      vec3 lit = tex.rgb * (amb + 0.54 * diff) + vec3(0.26, 0.68, 1.0) * (0.22 * rim);
       gl_FragColor = vec4(min(lit, vec3(1.0)), 1.0);
     }
   `;
@@ -360,7 +360,6 @@ function initWebGLOnce() {
   Viewer3D.uvBuf = gl.createBuffer();
   Viewer3D.normBuf = gl.createBuffer();
 
-  // Pointer & Wheel Controls
   const stage = document.getElementById("canvas-stage");
   stage.addEventListener("pointerdown", e => {
     Viewer3D.dragging = true;
@@ -381,7 +380,7 @@ function initWebGLOnce() {
   stage.addEventListener("pointercancel", () => { Viewer3D.dragging = false; });
   stage.addEventListener("wheel", e => {
     e.preventDefault();
-    Viewer3D.camDist = Math.max(30, Math.min(135, Viewer3D.camDist + e.deltaY * 0.05));
+    Viewer3D.camDist = Math.max(28, Math.min(135, Viewer3D.camDist + e.deltaY * 0.05));
   }, { passive: false });
 
   window.addEventListener("keydown", e => {
@@ -401,8 +400,8 @@ function loadGLTexture(gl, url) {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   };
   img.src = url;
   return tex;
@@ -443,7 +442,6 @@ function mat4Translation(tx, ty, tz) {
 function mat4RotXY(rx, ry) {
   const cx = Math.cos(rx), sx = Math.sin(rx);
   const cy = Math.cos(ry), sy = Math.sin(ry);
-  // R_x(rx) * R_y(ry) in column-major
   return new Float32Array([
     cy, sx * sy, -cx * sy, 0,
     0, cx, sx, 0,
@@ -461,9 +459,8 @@ async function open3DViewer(modelId) {
   modal.classList.add("open");
   Viewer3D.isOpen = true;
   Viewer3D.isShiny = false;
-  resetView3D();
 
-  document.getElementById("modal-3d-title").textContent = "Đang tải mô hình 3D...";
+  document.getElementById("modal-3d-title").textContent = "Đang tải mô hình Pixelmon 3D mượt...";
   try {
     let data = Viewer3D.cache[modelId];
     if (!data) {
@@ -471,9 +468,13 @@ async function open3DViewer(modelId) {
       data = await resp.json();
       data.posArr = new Float32Array(data.pos);
       data.uvArr = new Float32Array(data.uv);
-      data.normArr = computeFlatNormals(data.posArr);
+      data.normArr = data.norm ? new Float32Array(data.norm) : computeFlatNormals(data.posArr);
       Viewer3D.cache[modelId] = data;
     }
+
+    Viewer3D.defaultRotX = typeof data.defaultPitch === "number" ? data.defaultPitch : 0.20;
+    Viewer3D.defaultRotY = typeof data.defaultYaw === "number" ? data.defaultYaw : -0.50;
+    resetView3D();
 
     const gl = Viewer3D.gl;
     gl.bindBuffer(gl.ARRAY_BUFFER, Viewer3D.posBuf);
@@ -493,9 +494,9 @@ async function open3DViewer(modelId) {
     shinyBtn.style.display = Viewer3D.hasShiny ? "inline-block" : "none";
     shinyBtn.classList.remove("active");
     shinyBtn.textContent = modelId === "step2_pokeball_3d" ? "🟣 Đổi Sang Master Ball 3D"
-      : modelId === "step8_raid_crystal" ? "🌈 Đổi Sang Tera Stellar 3D"
+      : modelId === "step8_raid_crystal" ? "🌈 Đổi Sang Tinh Thể Tera Stellar 3D"
       : "✨ Xem Phiên Bản SHINY";
-    document.getElementById("modal-3d-status").textContent = "Đang hiển thị: Màu Gốc Chuẩn";
+    document.getElementById("modal-3d-status").textContent = `Mô hình 3D Đa Giác Mượt (${Math.round(Viewer3D.vertCount / 3).toLocaleString("vi-VN")} tam giác) • Màu Gốc`;
 
     cancelAnimationFrame(Viewer3D.rafId);
     renderWebGLLoop();
@@ -517,7 +518,7 @@ function toggleShiny3D() {
   btn.classList.toggle("active", Viewer3D.isShiny);
   document.getElementById("modal-3d-status").textContent = Viewer3D.isShiny
     ? "✨ Đang hiển thị: Phiên Bản Đặc Biệt / SHINY Hiếm!"
-    : "Đang hiển thị: Màu Gốc Chuẩn";
+    : `Mô hình 3D Đa Giác Mượt (${Math.round(Viewer3D.vertCount / 3).toLocaleString("vi-VN")} tam giác) • Màu Gốc`;
 }
 
 function toggleAutoSpin3D() {
@@ -528,8 +529,8 @@ function toggleAutoSpin3D() {
 }
 
 function resetView3D() {
-  Viewer3D.rotX = 0.22;
-  Viewer3D.rotY = -0.55;
+  Viewer3D.rotX = Viewer3D.defaultRotX;
+  Viewer3D.rotY = Viewer3D.defaultRotY;
   Viewer3D.camDist = 64;
 }
 
@@ -559,7 +560,7 @@ function renderWebGLLoop() {
   gl.useProgram(p);
 
   const proj = mat4Perspective(36 * Math.PI / 180, (canvas.width || 1) / (canvas.height || 1), 1.0, 400.0);
-  const view = mat4Translation(0, -1.0, -Viewer3D.camDist);
+  const view = mat4Translation(0, -0.5, -Viewer3D.camDist);
   const model = mat4RotXY(Viewer3D.rotX, Viewer3D.rotY);
 
   gl.uniformMatrix4fv(gl.getUniformLocation(p, "uProj"), false, proj);
