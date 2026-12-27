@@ -177,7 +177,7 @@ const MOD_CATEGORIES = [
   {
     icon: "🚀",
     title: "Tối Ưu X3 FPS Laptop Yếu & Chống Văng Mạng",
-    desc: "Sodium 0.8.15, Lithium 0.15.4, ModernFix 5.29, FerriteCore 7.0.3 (giảm 45% RAM), EntityCulling, ImmediatelyFast (đã khóa an toàn tuyệt đối cho font tiếng Việt không bao giờ vỡ dấu), Packet Fixer 3.3.1 (chống văng gói tin lớn khi vào Server)."
+    desc: "Sodium 0.8.13, Lithium 0.15.4, ModernFix 5.29, FerriteCore 7.0.3 (giảm 45% RAM), EntityCulling, ImmediatelyFast (đã khóa an toàn tuyệt đối cho font tiếng Việt không bao giờ vỡ dấu), Packet Fixer 3.3.1 (chống văng gói tin lớn khi vào Server)."
   }
 ];
 

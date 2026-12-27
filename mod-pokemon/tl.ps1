@@ -1,6 +1,6 @@
 # =====================================================================
 # BO CAI TU DONG 1-CLICK PIXELMON REFORGED 3D 9.4.5 (1.21.1) TLAUNCHER
-# NeoForge 21.1.269 - Server HungKan (Port 25567) - Viet Hoa + X3 FPS
+# NeoForge 21.1.248 - Server HungKan (Port 25567) - Viet Hoa + X3 FPS
 # =====================================================================
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -11,7 +11,7 @@ Write-Host ""
 Write-Host "=====================================================================" -ForegroundColor Yellow
 Write-Host "  ⚡ CAI DAT 1-CLICK PIXELMON 3D ULTIMATE 9.4.5 (1.21.1) TLAUNCHER ⚡" -ForegroundColor Cyan
 Write-Host "  • Mo hinh Pokemon 3D Da Giac Muot + Mega/Tera/Z/Dynamax + Raid + Gym" -ForegroundColor White
-Write-Host "  • Tu cai NeoForge 21.1.269 + 21 Mod + Viet Hoa + IP 26.232.81.138:25567" -ForegroundColor Green
+Write-Host "  • Tu cai NeoForge 21.1.248 + 21 Mod + Viet Hoa + IP 26.232.81.138:25567" -ForegroundColor Green
 Write-Host "=====================================================================" -ForegroundColor Yellow
 Write-Host ""
 
@@ -94,43 +94,43 @@ if (-not $javaExe) {
 }
 Write-Host "      -> Su dung Java 21: $javaExe" -ForegroundColor Green
 
-# 3. Install NeoForge 21.1.269 Client & Create 'Pixelmon-HungKan-1.21.1' Profile
-Write-Host "[2/6] Dang cai dat NeoForge 21.1.269 (Pixelmon-HungKan-1.21.1)..." -ForegroundColor Cyan
+# 3. Install NeoForge 21.1.248 Client & Create 'Pixelmon-HungKan-1.21.1' Profile
+Write-Host "[2/6] Dang cai dat NeoForge 21.1.248 (Pixelmon-HungKan-1.21.1)..." -ForegroundColor Cyan
 $lpFile = Join-Path $mcDir "launcher_profiles.json"
 if (-not (Test-Path $lpFile)) {
     [System.IO.File]::WriteAllText($lpFile, '{"profiles":{}}', $utf8NoBom)
 }
 
-$nfVerJson = Join-Path $mcDir "versions\neoforge-21.1.269\neoforge-21.1.269.json"
-$nfClientJar = Join-Path $mcDir "libraries\net\neoforged\neoforge\21.1.269\neoforge-21.1.269-client.jar"
+$nfVerJson = Join-Path $mcDir "versions\neoforge-21.1.248\neoforge-21.1.248.json"
+$nfClientJar = Join-Path $mcDir "libraries\net\neoforged\neoforge\21.1.248\neoforge-21.1.248-client.jar"
 if (-not ((Test-Path $nfVerJson) -and (Test-Path $nfClientJar))) {
-    $nfInstaller = Join-Path $env:TEMP "neoforge-21.1.269-installer.jar"
-    Write-Host "      -> Dang tai & chay bo cai NeoForge 21.1.269 chinh thuc..." -ForegroundColor White
+    $nfInstaller = Join-Path $env:TEMP "neoforge-21.1.248-installer.jar"
+    Write-Host "      -> Dang tai & chay bo cai NeoForge 21.1.248 chinh thuc..." -ForegroundColor White
     $wcNf = New-Object System.Net.WebClient
     $wcNf.Headers.Add("User-Agent", "HungKanPixelmonInstaller/2.0")
-    $wcNf.DownloadFile("https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.269/neoforge-21.1.269-installer.jar", $nfInstaller)
+    $wcNf.DownloadFile("https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.248/neoforge-21.1.248-installer.jar", $nfInstaller)
     $pNf = Start-Process -FilePath $javaExe -ArgumentList @("-jar", "`"$nfInstaller`"", "--installClient", "`"$mcDir`"") -NoNewWindow -Wait -PassThru
     if ($pNf.ExitCode -ne 0 -or -not (Test-Path $nfVerJson)) {
-        throw "Khong the cai NeoForge 21.1.269 (ExitCode=$($pNf.ExitCode))"
+        throw "Khong the cai NeoForge 21.1.248 (ExitCode=$($pNf.ExitCode))"
     }
 }
 
 $customVerDir = Join-Path $mcDir "versions\Pixelmon-HungKan-1.21.1"
 New-Item -ItemType Directory -Force -Path $customVerDir | Out-Null
 $nfRawJson = [System.IO.File]::ReadAllText($nfVerJson, [System.Text.Encoding]::UTF8)
-$pxRawJson = $nfRawJson -replace '"id"\s*:\s*"neoforge-21.1.269"', '"id": "Pixelmon-HungKan-1.21.1"'
+$pxRawJson = $nfRawJson -replace '"id"\s*:\s*"neoforge-21.1.248"', '"id": "Pixelmon-HungKan-1.21.1"'
 [System.IO.File]::WriteAllText((Join-Path $customVerDir "Pixelmon-HungKan-1.21.1.json"), $pxRawJson, $utf8NoBom)
 
 # Remove old Fabric or older NeoForge profile folders if left over so user doesn't click wrong loader
-foreach ($oldP in @("Pokemon-HungKan-1.21.1", "neoforge-21.1.248", "fabric-loader-0.20.1-1.21.1")) {
+foreach ($oldP in @("Pokemon-HungKan-1.21.1", "fabric-loader-0.20.1-1.21.1")) {
     $oldDir = Join-Path $mcDir ("versions\" + $oldP)
     if (Test-Path $oldDir) { Remove-Item -LiteralPath $oldDir -Recurse -Force -ErrorAction SilentlyContinue }
 }
-Write-Host "      -> Da tao phien ban 'Pixelmon-HungKan-1.21.1' (NeoForge 21.1.269)!" -ForegroundColor Green
+Write-Host "      -> Da tao phien ban 'Pixelmon-HungKan-1.21.1' (NeoForge 21.1.248)!" -ForegroundColor Green
 
 # 4. Back up any old mods (Fabric Cobblemon / Forge 1.20.1 Tu Tien) cleanly
 $modsList = @'
-[{"name":"balm-neoforge-1.21.1-21.0.68.jar","url":"https://cdn.modrinth.com/data/MBAkmtvl/versions/b9HO7oBA/balm-neoforge-1.21.1-21.0.68.jar","sha1":"be8a1146d9d551edb115096c3045711360775fb0","size":786009},{"name":"entityculling-neoforge-1.12.3-mc1.21.1.jar","url":"https://cdn.modrinth.com/data/NNAgCjsB/versions/pp9lpd91/entityculling-neoforge-1.12.3-mc1.21.1.jar","sha1":"70b0e98f8f44c7b2d00d9249a2c88b07ae2cf604","size":1526850},{"name":"ExplorersCompass-1.21.1-3.4.0-neoforge.jar","url":"https://cdn.modrinth.com/data/RV1qfVQ8/versions/hIJ2Ev1Q/ExplorersCompass-1.21.1-3.4.0-neoforge.jar","sha1":"9f62af344988a6e2d855b113e61cf0e1611c7e0f","size":174668},{"name":"ferritecore-7.0.3-neoforge.jar","url":"https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar","sha1":"9563692efb708b6b568df27a01ec52f6311928ef","size":121559},{"name":"ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar","url":"https://cdn.modrinth.com/data/5ZwdcRci/versions/EJzmEPZV/ImmediatelyFast-NeoForge-1.6.15%2B1.21.1.jar","sha1":"f991166f7c82b493481c876e3c83c9fac4159671","size":368896},{"name":"Jade-1.21.1-NeoForge-15.11.0.jar","url":"https://cdn.modrinth.com/data/nvQzSEkH/versions/j3kLnyzH/Jade-1.21.1-NeoForge-15.11.0.jar","sha1":"10a85359f85e38b8e6fcbff4717c5c2a7c9494bf","size":738061},{"name":"jei-1.21.1-neoforge-19.76.1.484.jar","url":"https://cdn.modrinth.com/data/u6dRKJwZ/versions/Eynzc0hl/jei-1.21.1-neoforge-19.76.1.484.jar","sha1":"fddcd847175d82282d6f406c9efa3ff1a95b71de","size":7104181},{"name":"lithium-neoforge-0.15.4+mc1.21.1.jar","url":"https://cdn.modrinth.com/data/gvQqBUqZ/versions/DDUrRVCA/lithium-neoforge-0.15.4%2Bmc1.21.1.jar","sha1":"97212e45c963730bbfc7c44780df99317814c21b","size":774220},{"name":"lithostitched-1.8.1-neoforge-21.1.jar","url":"https://cdn.modrinth.com/data/XaDC71GB/versions/cZu4cHY3/lithostitched-1.8.1-neoforge-21.1.jar","sha1":"88cdded5b617e19b4d2676948b5550699de23578","size":1023751},{"name":"mezz_config-1.21.1-neoforge-0.7.6-standalone.jar","url":"https://cdn.modrinth.com/data/7tEfOcA7/versions/SRjy4ICI/mezz_config-1.21.1-neoforge-0.7.6-standalone.jar","sha1":"1253984011719f6b2f34836b68c0fd0bfbba96dd","size":347841},{"name":"modernfix-neoforge-5.29.2+mc1.21.1.jar","url":"https://cdn.modrinth.com/data/nmDcB62a/versions/sKWZJdbL/modernfix-neoforge-5.29.2%2Bmc1.21.1.jar","sha1":"c67a981224ddb21df19b08a62e7c30352f1a87da","size":633044},{"name":"NaturesCompass-1.21.1-3.4.0-neoforge.jar","url":"https://cdn.modrinth.com/data/fPetb5Kh/versions/nFniEtJV/NaturesCompass-1.21.1-3.4.0-neoforge.jar","sha1":"e19721873bebc4dbc1674bb101af39d0ea406b95","size":224657},{"name":"packetfixer-3.3.1-1.20.5-1.21.X-merged.jar","url":"https://cdn.modrinth.com/data/c7m1mi73/versions/2C41Q8WX/packetfixer-3.3.1-1.20.5-1.21.X-merged.jar","sha1":"a8bb6e25807682e72c23bf4065f3cd5f6373ece3","size":46623},{"name":"Pixelmon-1.21.1-9.4.5-universal.jar","url":"https://cdn.modrinth.com/data/59ZceYlU/versions/zttcl3SL/Pixelmon-1.21.1-9.4.5-universal.jar","sha1":"a599a941c0cec710cd0318f7008fe57d08793f29","size":409767996},{"name":"sodium-neoforge-0.8.15+mc1.21.1.jar","url":"https://cdn.modrinth.com/data/AANobbMI/versions/npJ9iftz/sodium-neoforge-0.8.15%2Bmc1.21.1.jar","sha1":"68c5a80d9b4d9a11ff585862cc2ad4b5d44f1d2e","size":1298426},{"name":"tectonic-3.0.28-neoforge-21.1.jar","url":"https://cdn.modrinth.com/data/lWDHr9jE/versions/n4iyW7aB/tectonic-3.0.28-neoforge-21.1.jar","sha1":"db15156eec4320c2997c4dd4948119472de01224","size":451757},{"name":"Terralith_1.21.1_v2.6.2_Neoforge.jar","url":"https://cdn.modrinth.com/data/8oi3bsk5/versions/IY93YaEe/Terralith_1.21.1_v2.6.2_Neoforge.jar","sha1":"d4a9fe71b841f70edfb4b280f9bf5c58e4a28224","size":2814865},{"name":"travelersbackpack-neoforge-1.21.1-10.1.43.jar","url":"https://cdn.modrinth.com/data/rlloIFEV/versions/AhoYalvq/travelersbackpack-neoforge-1.21.1-10.1.43.jar","sha1":"93fa6a83da1a92786498528e0d87a57ecd084c9b","size":1496493},{"name":"waystones-neoforge-1.21.1-21.1.48.jar","url":"https://cdn.modrinth.com/data/LOpKHB2A/versions/EpHwPiaA/waystones-neoforge-1.21.1-21.1.48.jar","sha1":"0ae4ae9ae6622e9dfca22cf611f995b0d5468919","size":1254655},{"name":"xaerominimap-neoforge-1.21.1-26.6.0.jar","url":"https://cdn.modrinth.com/data/1bokaNcj/versions/irjR7dHk/xaerominimap-neoforge-1.21.1-26.6.0.jar","sha1":"551e8e2aa3498b506cc949a74606cdc0380e5e00","size":2186351},{"name":"xaeroworldmap-neoforge-1.21.1-1.47.0.jar","url":"https://cdn.modrinth.com/data/NcUtCpym/versions/SnQ4SoDe/xaeroworldmap-neoforge-1.21.1-1.47.0.jar","sha1":"2936c9cb9dfbdab145fe6f1e8ae2c68915246a5f","size":1427078}]
+[{"name":"balm-neoforge-1.21.1-21.0.68.jar","url":"https://cdn.modrinth.com/data/MBAkmtvl/versions/b9HO7oBA/balm-neoforge-1.21.1-21.0.68.jar","sha1":"be8a1146d9d551edb115096c3045711360775fb0","size":786009},{"name":"entityculling-neoforge-1.12.3-mc1.21.1.jar","url":"https://cdn.modrinth.com/data/NNAgCjsB/versions/pp9lpd91/entityculling-neoforge-1.12.3-mc1.21.1.jar","sha1":"70b0e98f8f44c7b2d00d9249a2c88b07ae2cf604","size":1526850},{"name":"ExplorersCompass-1.21.1-3.4.0-neoforge.jar","url":"https://cdn.modrinth.com/data/RV1qfVQ8/versions/hIJ2Ev1Q/ExplorersCompass-1.21.1-3.4.0-neoforge.jar","sha1":"9f62af344988a6e2d855b113e61cf0e1611c7e0f","size":174668},{"name":"ferritecore-7.0.3-neoforge.jar","url":"https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar","sha1":"9563692efb708b6b568df27a01ec52f6311928ef","size":121559},{"name":"ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar","url":"https://cdn.modrinth.com/data/5ZwdcRci/versions/EJzmEPZV/ImmediatelyFast-NeoForge-1.6.15%2B1.21.1.jar","sha1":"f991166f7c82b493481c876e3c83c9fac4159671","size":368896},{"name":"Jade-1.21.1-NeoForge-15.11.0.jar","url":"https://cdn.modrinth.com/data/nvQzSEkH/versions/j3kLnyzH/Jade-1.21.1-NeoForge-15.11.0.jar","sha1":"10a85359f85e38b8e6fcbff4717c5c2a7c9494bf","size":738061},{"name":"jei-1.21.1-neoforge-19.76.1.484.jar","url":"https://cdn.modrinth.com/data/u6dRKJwZ/versions/Eynzc0hl/jei-1.21.1-neoforge-19.76.1.484.jar","sha1":"fddcd847175d82282d6f406c9efa3ff1a95b71de","size":7104181},{"name":"lithium-neoforge-0.15.4+mc1.21.1.jar","url":"https://cdn.modrinth.com/data/gvQqBUqZ/versions/DDUrRVCA/lithium-neoforge-0.15.4%2Bmc1.21.1.jar","sha1":"97212e45c963730bbfc7c44780df99317814c21b","size":774220},{"name":"lithostitched-1.8.1-neoforge-21.1.jar","url":"https://cdn.modrinth.com/data/XaDC71GB/versions/cZu4cHY3/lithostitched-1.8.1-neoforge-21.1.jar","sha1":"88cdded5b617e19b4d2676948b5550699de23578","size":1023751},{"name":"mezz_config-1.21.1-neoforge-0.7.6-standalone.jar","url":"https://cdn.modrinth.com/data/7tEfOcA7/versions/SRjy4ICI/mezz_config-1.21.1-neoforge-0.7.6-standalone.jar","sha1":"1253984011719f6b2f34836b68c0fd0bfbba96dd","size":347841},{"name":"modernfix-neoforge-5.29.2+mc1.21.1.jar","url":"https://cdn.modrinth.com/data/nmDcB62a/versions/sKWZJdbL/modernfix-neoforge-5.29.2%2Bmc1.21.1.jar","sha1":"c67a981224ddb21df19b08a62e7c30352f1a87da","size":633044},{"name":"NaturesCompass-1.21.1-3.4.0-neoforge.jar","url":"https://cdn.modrinth.com/data/fPetb5Kh/versions/nFniEtJV/NaturesCompass-1.21.1-3.4.0-neoforge.jar","sha1":"e19721873bebc4dbc1674bb101af39d0ea406b95","size":224657},{"name":"packetfixer-3.3.1-1.20.5-1.21.X-merged.jar","url":"https://cdn.modrinth.com/data/c7m1mi73/versions/2C41Q8WX/packetfixer-3.3.1-1.20.5-1.21.X-merged.jar","sha1":"a8bb6e25807682e72c23bf4065f3cd5f6373ece3","size":46623},{"name":"Pixelmon-1.21.1-9.4.5-universal.jar","url":"https://cdn.modrinth.com/data/59ZceYlU/versions/zttcl3SL/Pixelmon-1.21.1-9.4.5-universal.jar","sha1":"a599a941c0cec710cd0318f7008fe57d08793f29","size":409767996},{"name":"sodium-neoforge-0.8.13+mc1.21.1.jar","url":"https://cdn.modrinth.com/data/AANobbMI/versions/uMOpc5uV/sodium-neoforge-0.8.13%2Bmc1.21.1.jar","sha1":"1757289be21ed18db5b0d90703fa3db1b2de5693","size":1292934},{"name":"tectonic-3.0.28-neoforge-21.1.jar","url":"https://cdn.modrinth.com/data/lWDHr9jE/versions/n4iyW7aB/tectonic-3.0.28-neoforge-21.1.jar","sha1":"db15156eec4320c2997c4dd4948119472de01224","size":451757},{"name":"Terralith_1.21.1_v2.6.2_Neoforge.jar","url":"https://cdn.modrinth.com/data/8oi3bsk5/versions/IY93YaEe/Terralith_1.21.1_v2.6.2_Neoforge.jar","sha1":"d4a9fe71b841f70edfb4b280f9bf5c58e4a28224","size":2814865},{"name":"travelersbackpack-neoforge-1.21.1-10.1.43.jar","url":"https://cdn.modrinth.com/data/rlloIFEV/versions/AhoYalvq/travelersbackpack-neoforge-1.21.1-10.1.43.jar","sha1":"93fa6a83da1a92786498528e0d87a57ecd084c9b","size":1496493},{"name":"waystones-neoforge-1.21.1-21.1.48.jar","url":"https://cdn.modrinth.com/data/LOpKHB2A/versions/EpHwPiaA/waystones-neoforge-1.21.1-21.1.48.jar","sha1":"0ae4ae9ae6622e9dfca22cf611f995b0d5468919","size":1254655},{"name":"xaerominimap-neoforge-1.21.1-26.6.0.jar","url":"https://cdn.modrinth.com/data/1bokaNcj/versions/irjR7dHk/xaerominimap-neoforge-1.21.1-26.6.0.jar","sha1":"551e8e2aa3498b506cc949a74606cdc0380e5e00","size":2186351},{"name":"xaeroworldmap-neoforge-1.21.1-1.47.0.jar","url":"https://cdn.modrinth.com/data/NcUtCpym/versions/SnQ4SoDe/xaeroworldmap-neoforge-1.21.1-1.47.0.jar","sha1":"2936c9cb9dfbdab145fe6f1e8ae2c68915246a5f","size":1427078}]
 '@ | ConvertFrom-Json
 
 $validNames = @{}
@@ -278,7 +278,7 @@ Write-Host "  🎉 HOAN TAT 100%! DA CAI XONG PIXELMON 3D ULTIMATE CHO TLAUNCHER
 Write-Host "  👉 Buoc cuoi cung:" -ForegroundColor White
 Write-Host "     1. Mo TLauncher (neu dang mo san thi tat di mo lai)" -ForegroundColor Cyan
 Write-Host "     2. O danh sach phien ban, chon: version Pixelmon-HungKan-1.21.1" -ForegroundColor Cyan
-Write-Host "        (hoac release neoforge-21.1.269) -> Bam VAO TRO CHOI!" -ForegroundColor Cyan
+Write-Host "        (hoac release neoforge-21.1.248) -> Bam VAO TRO CHOI!" -ForegroundColor Cyan
 Write-Host "     3. Vao Choi Mang (Multiplayer) da co san Server 26.232.81.138:25567!" -ForegroundColor Green
 Write-Host "=====================================================================" -ForegroundColor Green
 Write-Host ""
