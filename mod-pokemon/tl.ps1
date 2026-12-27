@@ -148,7 +148,7 @@ if ($toDownload.Count -eq 0) {
         $res = $j.Pipe.EndInvoke($j.Handle)
         $j.Pipe.Dispose()
         $doneCount++
-        Write-Host ("      [(0, 2)/43] Da tai xong: 1" -f $doneCount, $j.Name) -ForegroundColor Gray
+        Write-Host ("      [{0,2}/43] Da tai xong: {1}" -f $doneCount, $j.Name) -ForegroundColor Gray
     }
     $pool.Close()
     $pool.Dispose()
